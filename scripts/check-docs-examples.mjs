@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
-const pkgDir = resolve(root, 'dist/krds-angular')
+const pkgDir = process.env.KRDS_NPM_DIR || resolve(root, 'dist/krds-angular')
 const pkg = JSON.parse(readFileSync(resolve(pkgDir, 'package.json'), 'utf8'))
 const contents = readFileSync(resolve(root, 'docs/.vitepress/dist/llms-full.txt'), 'utf8')
 // node_modules에서 프레임워크 타입을 찾을 수 있도록 저장소 아래에 생성한다.
@@ -24,6 +24,14 @@ try {
     }
   }
   assert(count >= 145, `문서에서 추출한 예제가 부족합니다 (${count})`)
+  const rules = readFileSync(resolve(root, 'docs/.vitepress/dist/ai/guidelines.md'), 'utf8')
+  assert(rules.includes(`${pkg.name}@${pkg.version}`), 'AI 지침과 검사 패키지 버전 불일치')
+  const examples = [...rules.matchAll(/^```ts\n(.*?)\n```$/gms)]
+  assert(examples.length >= 2, 'AI 지침 예제 누락')
+  for (const [, code] of examples) {
+    count++
+    writeFileSync(resolve(dir, `guidelines-${count}.ts`), code)
+  }
   const config = {
     compilerOptions: {
       strict: true,

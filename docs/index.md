@@ -42,6 +42,8 @@ npm install @krds.ui/angular
 
 [플레이그라운드](/playground)에서 공공서비스 화면으로 조합한 컴포넌트를 직접 사용해 보세요.
 
+처음 만드는 Angular 폼이라면 [standalone 설정](/guide/getting-started#troubleshooting)부터 확인하세요. [폼 그룹](/components/form-group)에 [입력 필드](/components/input)와 [제출 버튼](/components/button)을 연결하는 코드는 [민원 신청서](/guide/application)에서 실행할 수 있습니다.
+
 ## 컴포넌트 미리보기
 
 공공 서비스 화면을 KRDS Angular 컴포넌트로 조합한 예시입니다. 직접 입력하고 선택해 보세요. 상단 화면 모드 버튼으로 "선명하게 (어두운 배경)" 모드도 확인할 수 있습니다.

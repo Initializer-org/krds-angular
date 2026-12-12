@@ -1,6 +1,6 @@
 ---
 title: 로그인 폼과 오류 처리
-description: 'KRDS Angular 실습 예제입니다. 로그인 버튼을 여러 번 눌러도 요청을 한 번만 보내려면? 실행 가능한 코드로 확인하세요.'
+description: 'KRDS Angular 로그인 폼에서 FormsModule과 ngSubmit으로 제출을 처리합니다. pending 시그널로 중복 요청을 막고 finally에서 입력과 버튼을 다시 활성화합니다.'
 ---
 
 # 로그인 폼과 오류 처리

@@ -37,17 +37,17 @@
     "@angular/cli": "^22.2.7",
     "@angular/compiler-cli": "^22.2.6",
     "@angular/forms": "^22.2.6",
-    "@vitest/browser-playwright": "^5.1.0",
+    "@vitest/browser-playwright": "^5.1.2",
     "axe-core": "^4.14.0",
     "ng-packagr": "^22.2.6",
-    "oxfmt": "^0.78.0",
-    "oxlint": "^1.93.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "parse5": "8.0.1",
     "playwright": "^1.65.1",
     "sass": "^1.108.2",
     "typescript": "~6.0.2",
     "vitepress": "2.0.0-alpha.21",
-    "vitest": "^5.1.0",
+    "vitest": "^5.1.2",
     "vue": "^3.5.45"
   }
 }

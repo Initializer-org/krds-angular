@@ -7,19 +7,19 @@ import { KrdsTabPanel, KrdsTabs, type KrdsTabItem } from '@krds.ui/angular'
   template: `
     <div style="display: flex; flex-direction: column; gap: 4rem">
       <krds-tabs [tabs]="tabs" full>
-        <ng-template krdsTabPanel="tab1">라인형 풀사이즈 탭 1 영역</ng-template>
-        <ng-template krdsTabPanel="tab2">라인형 풀사이즈 탭 2 영역</ng-template>
+        <ng-template krdsTabPanel="tab1">본인 인증을 마친 뒤 신청서를 작성합니다.</ng-template>
+        <ng-template krdsTabPanel="tab2">신분증과 제출할 증빙 서류를 준비합니다.</ng-template>
       </krds-tabs>
       <krds-tabs [tabs]="tabs" variant="fill" full>
-        <ng-template krdsTabPanel="tab1">버튼형 풀사이즈 탭 1 영역</ng-template>
-        <ng-template krdsTabPanel="tab2">버튼형 풀사이즈 탭 2 영역</ng-template>
+        <ng-template krdsTabPanel="tab1">본인 인증을 마친 뒤 신청서를 작성합니다.</ng-template>
+        <ng-template krdsTabPanel="tab2">신분증과 제출할 증빙 서류를 준비합니다.</ng-template>
       </krds-tabs>
     </div>
   `
 })
 export default class TabsFull {
   readonly tabs: KrdsTabItem[] = [
-    { id: 'tab1', label: '타이틀 1' },
-    { id: 'tab2', label: '타이틀 2' }
+    { id: 'tab1', label: '신청 방법' },
+    { id: 'tab2', label: '준비 서류' }
   ]
 }

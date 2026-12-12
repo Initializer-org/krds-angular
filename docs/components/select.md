@@ -44,7 +44,7 @@
 
 `select krdsSelect` 안에서 `@for`로 옵션을 반복하고 `track`에 고유 코드를 사용합니다. 각 `option`의 `[value]`에 제출할 코드를 연결합니다.
 
-[실습에서 확인하기 — 다단계 신청서와 입력값 유지](/guide/multi-step)
+[실습에서 확인하기 — 수령 방법 선택과 값 유지](/guide/multi-step)
 
 ## API
 

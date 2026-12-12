@@ -4,7 +4,7 @@
 
 ## 기본
 
-`items`로 같은 페이지 섹션의 `#id`와 문구를 줍니다. 위쪽 머리 문구는 `caption`(기본 '이 페이지의 구성'), 페이지 제목은 `heading`으로 주고, 아래쪽 버튼 영역은 `krdsInPageAction`을 붙인 요소로 넣습니다. 목록은 `caption`(없으면 `heading`)으로 이름 붙인 내비게이션 영역(`nav`)입니다.
+`items`로 같은 페이지 섹션의 `#id`와 문구를 줍니다. 위쪽 머리 문구는 `caption`(기본 '이 페이지의 구성'), 페이지 제목은 `heading`으로 주고, 목차 아래에 신청 링크를 추가하려면 링크를 감싸는 요소에 `krdsInPageAction`을 붙입니다. 목록은 `caption`(없으면 `heading`)으로 이름 붙인 내비게이션 영역(`nav`)입니다.
 
 `#id` 항목을 누르면 고정 헤더(`headerTopSelector`, `headerInnerSelector`) 높이만큼 비켜 해당 섹션으로 부드럽게 스크롤하고, 키보드(Enter·Space)로 고르면 그 섹션의 제목으로 초점을 옮겨 이어서 읽게 합니다. `autoActive`(기본 켬)면 창 스크롤 위치에 따라 현재 섹션 항목을 `aria-current`로 표시하고, 끄면 항목의 `active`를 그대로 표시합니다. 누른 항목은 `(itemClick)`으로 받습니다.
 

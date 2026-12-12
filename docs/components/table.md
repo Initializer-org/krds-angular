@@ -60,7 +60,7 @@
 
 열 이름이 `status`라면 `<ng-template krdsCell="status" let-value="value">`에 셀 내용을 넣습니다. 머리글은 같은 이름의 `krdsHeader`로 바꿀 수 있습니다.
 
-[실습에서 확인하기 — 데이터 조회와 재시도](/guide/data-lookup)
+[실습에서 확인하기 — 검색 결과를 표로 표시하기](/guide/data-lookup)
 
 ## API
 

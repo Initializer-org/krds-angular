@@ -8,7 +8,7 @@ import { KrdsBadge, KrdsButton, KrdsMainMenu, KrdsMainMenuBanner, type KrdsMainM
     <krds-main-menu [items]="items" [backdrop]="false">
       <ng-template krdsMainMenuBanner>
         <span krdsBadge type="bg" color="secondary">신규 서비스</span>
-        <button krdsButton size="medium" text>메뉴명 <i class="svg-icon ico-angle right" aria-hidden="true"></i></button>
+        <button krdsButton size="medium" text>민원 서비스 <i class="svg-icon ico-angle right" aria-hidden="true"></i></button>
       </ng-template>
     </krds-main-menu>
   `
@@ -47,13 +47,13 @@ export default class MainMenuPcMegaMenu {
             {
               text: '입력 필드',
               href: '/components/input',
-              description: '메뉴명과 메뉴에 관한 간략한 설명이 표시되는 스타일입니다.',
+              description: '신청인 이름 등 한 줄 텍스트를 입력합니다.',
               external: true
             },
             {
               text: '선택 상자',
               href: '/components/select',
-              description: '메뉴명과 메뉴에 관한 간략한 설명이 표시되는 스타일입니다.',
+              description: '여러 수령 방법 중 하나를 고릅니다.',
               selected: true
             }
           ]

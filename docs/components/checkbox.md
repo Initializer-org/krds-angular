@@ -34,7 +34,7 @@
 
 필수 항목의 `input krdsControl`에 `formControlName`을 연결하고 해당 컨트롤에 `Validators.requiredTrue`를 설정합니다. 선택 약관에는 이 검증을 적용하지 않습니다.
 
-[실습에서 확인하기 — 다단계 신청서와 입력값 유지](/guide/multi-step)
+[실습에서 확인하기 — 필수 동의 검사와 이전 단계 복귀](/guide/multi-step)
 
 ## API
 

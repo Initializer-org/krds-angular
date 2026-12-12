@@ -24,7 +24,7 @@ import {
           <li>
             <div krdsDropdown>
               <button type="button" class="krds-btn small text drop-btn">
-                메뉴명 <i class="svg-icon ico-toggle" aria-hidden="true"></i>
+                이용 안내 <i class="svg-icon ico-toggle" aria-hidden="true"></i>
               </button>
               <div class="drop-menu">
                 <div class="drop-in">
@@ -67,17 +67,17 @@ import {
 export default class HeaderBasic {
   readonly menuItems: KrdsMainMenuItem[] = [
     {
-      text: '1Depth',
+      text: '민원 서비스',
       subItems: [
         {
-          text: '2Depth-menu',
+          text: '신청 준비',
           items: [
             { text: '로그인', href: '/guide/login' },
             { text: '신청서', href: '/guide/application' }
           ]
         },
         {
-          text: '2Depth-menu',
+          text: '신청 내역 관리',
           items: [
             { text: '조회', href: '/guide/data-lookup' },
             { text: '단계 이동', href: '/guide/multi-step' }
@@ -86,10 +86,10 @@ export default class HeaderBasic {
       ]
     },
     {
-      text: '1Depth',
+      text: '도움말',
       subItems: [
         {
-          text: '2Depth-menu',
+          text: '이용 안내',
           items: [
             { text: '질문 모음', href: '/guide/faq' },
             { text: '설치', href: '/guide/getting-started' }

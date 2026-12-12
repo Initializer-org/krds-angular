@@ -50,5 +50,8 @@ jobs:
       - name: Check docs SEO
         run: pnpm docs:seo
 
+      - name: Check mobile docs and answer links
+        run: pnpm docs:mobile
+
       - name: Check docs examples (렌더링 + a11y)
         run: pnpm docs:test

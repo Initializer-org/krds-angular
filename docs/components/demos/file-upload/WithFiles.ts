@@ -14,7 +14,11 @@ const hwp = (id: string, name: string, size: number, extra: Partial<KrdsFileInfo
 @Component({
   selector: 'demo-file-upload-with-files',
   imports: [KrdsFileUpload],
-  template: `<krds-file-upload heading="타이틀영역" description="컨텐츠 영역" [(files)]="files" />`
+  template: `<krds-file-upload
+    heading="민원 증빙 서류"
+    description="파일별 전송 상태를 확인하고 용량을 초과한 파일은 다시 선택하세요."
+    [(files)]="files"
+  />`
 })
 export default class FileUploadWithFiles {
   readonly files = signal<KrdsFileInfo[]>([

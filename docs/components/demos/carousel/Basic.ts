@@ -7,25 +7,19 @@ import { KrdsCarousel, KrdsSlide } from '@krds.ui/angular'
   template: `
     <div style="background-color: #d8e4f2">
       <krds-carousel variant="visual" label="주요 서비스 안내" moreHref="/components/">
-        @for (index of slides; track index) {
+        @for (slide of slides; track slide.title) {
           <li krdsSlide>
             <div class="in">
               <div class="text">
-                <p class="tit">타이틀 영역 {{ index }}</p>
-                <p class="txt">컨텐츠 영역 컨텐츠 영역 {{ index }}</p>
-                <a href="/guide/application" class="krds-btn primary">신청서 실습</a>
+                <p class="tit">{{ slide.title }}</p>
+                <p class="txt">{{ slide.description }}</p>
+                <a [href]="slide.href" class="krds-btn primary">{{ slide.title }} 실습</a>
               </div>
               <div class="im">
-                <svg
-                  width="243"
-                  height="178"
-                  viewBox="0 0 243 178"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  role="img"
-                  aria-label="예시"
-                >
-                  <rect width="243" height="178" fill="#E6E8EA" />
+                <svg width="243" height="178" viewBox="0 0 243 178" fill="none" aria-hidden="true">
+                  <rect x="60" y="10" width="123" height="155" rx="12" fill="white" />
+                  <path d="M85 46H158 M85 68H136" stroke="#4774a9" stroke-width="8" stroke-linecap="round" />
+                  <path d="M96 114L114 132L148 98" stroke="#156758" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </div>
             </div>
@@ -36,5 +30,10 @@ import { KrdsCarousel, KrdsSlide } from '@krds.ui/angular'
   `
 })
 export default class CarouselBasic {
-  readonly slides = [1, 2, 3, 4]
+  readonly slides = [
+    { title: '로그인', description: '인증 수단을 선택하고 실습 계정으로 로그인합니다.', href: '/guide/login' },
+    { title: '신청서 작성', description: '필수 항목을 입력하고 오류를 수정합니다.', href: '/guide/application' },
+    { title: '단계별 신청', description: '수령 방법을 선택한 뒤 신청 내용을 확인합니다.', href: '/guide/multi-step' },
+    { title: '신청 내역 조회', description: '민원명을 입력하고 검색 결과를 확인합니다.', href: '/guide/data-lookup' }
+  ]
 }

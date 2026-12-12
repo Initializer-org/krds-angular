@@ -205,10 +205,15 @@ export class KrdsCarousel {
   readonly moreHref = input<string>()
   /** 캐러셀 이름 (aria-label) */
   readonly label = input('캐러셀')
+  /** 이전 슬라이드 버튼의 접근 가능한 이름 */
   readonly prevLabel = input('이전')
+  /** 다음 슬라이드 버튼의 접근 가능한 이름 */
   readonly nextLabel = input('다음')
+  /** 자동 재생을 시작하는 버튼 이름 */
   readonly playLabel = input('슬라이드 재생')
+  /** 자동 재생을 멈추는 버튼 이름 */
   readonly stopLabel = input('슬라이드 멈춤')
+  /** 전체 목록으로 이동하는 링크 문구 */
   readonly moreLabel = input('더 보기')
 
   /** 자동 재생을 시작했을 때 */

@@ -18,6 +18,12 @@
 
 [민원 신청서에서 본인확인 수단 선택과 입력 검증 연결하기](/guide/application)
 
+## Angular에서 라디오 그룹을 템플릿 기반 폼으로 제출하려면? {#implementation}
+
+`FormsModule`을 가져오고 각 `input krdsControl`에 같은 `name`과 `[(ngModel)]`을 지정합니다. `value`만 항목마다 다르게 설정합니다.
+
+[실습에서 확인하기 — 로그인 상태와 오류 처리](/guide/login)
+
 ## API
 
 ## KrdsRadio

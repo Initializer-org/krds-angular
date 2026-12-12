@@ -14,6 +14,10 @@
 
 운영 책임이 있는 기관의 정식 명칭을 씁니다. 문의 주소와 담당 부서는 [푸터](/components/footer)에 적어 누구에게 연락해야 하는지 알려 주세요.
 
+## Angular에서 로고에 접근 가능한 이름을 주려면? {#implementation}
+
+`krdsIdentifier`를 붙인 요소에 `[logoLabel]`로 로고 이름을 전달하고 운영 주체를 설명하는 문장은 요소 안에 넣습니다.
+
 ## API
 
 ## KrdsIdentifier

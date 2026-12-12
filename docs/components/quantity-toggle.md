@@ -28,6 +28,10 @@
 
 최솟값과 최댓값을 설정하고 현재 신청 가능한 수량도 글자로 표시하세요. 1개씩 조정하기보다 넓은 범위에서 대략적인 값을 고를 때는 [슬라이더](/components/range-slider)가 편리합니다.
 
+## Angular에서 수량의 초기값과 범위를 정하려면? {#implementation}
+
+`[(value)]`에 연결한 숫자 시그널을 `[min]`과 `[max]` 사이로 초기화합니다. 예약 마감 후에는 `[disabled]`를 켭니다.
+
 ## API
 
 ## KrdsQuantityToggle

@@ -41,7 +41,7 @@ import {
           </div>
           <div class="link-sns">
             @for (sns of snsLinks; track sns.icon) {
-              <a href="#!" class="krds-btn xlarge icon border" krdsExternal>
+              <a [href]="sns.href" class="krds-btn xlarge icon border" krdsExternal>
                 <span class="sr-only">{{ sns.label }}</span>
                 <i class="svg-icon" [class]="sns.icon" aria-hidden="true"></i>
               </a>
@@ -53,9 +53,9 @@ import {
       <div krdsFooterBottom>
         <div class="f-btm-text">
           <div class="f-menu">
-            <a href="#!" class="point">개인정보처리방침</a>
-            <a href="#!">저작권 정책</a>
-            <a href="#!">웹 접근성 품질인증 마크 획득</a>
+            <a href="/guide/getting-started" class="point">시작하기</a>
+            <a href="/guide/faq">자주 묻는 질문</a>
+            <a href="/guide/ai">AI 개발 지침</a>
           </div>
           <p class="f-copy">© 2023 National Health Insurance Service. All rights reserved.</p>
         </div>
@@ -66,10 +66,10 @@ import {
 })
 export default class FooterBasic {
   readonly snsLinks = [
-    { label: '인스타그램', icon: 'ico-instagram' },
-    { label: '유튜브', icon: 'ico-youtube' },
-    { label: 'X', icon: 'ico-sns-x' },
-    { label: '페이스북', icon: 'ico-facebook' },
-    { label: '블로그', icon: 'ico-blog' }
+    { label: '인스타그램', icon: 'ico-instagram', href: 'https://www.instagram.com/' },
+    { label: '유튜브', icon: 'ico-youtube', href: 'https://www.youtube.com/' },
+    { label: 'X', icon: 'ico-sns-x', href: 'https://x.com/' },
+    { label: '페이스북', icon: 'ico-facebook', href: 'https://www.facebook.com/' },
+    { label: '블로그', icon: 'ico-blog', href: 'https://blog.naver.com/' }
   ]
 }

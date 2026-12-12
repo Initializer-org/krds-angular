@@ -46,6 +46,10 @@
 
 자동으로 넘어가면 내용을 놓칠 수 있습니다. 서비스 중단처럼 즉시 알아야 할 소식은 [긴급 공지](/components/critical-alerts)로 화면에 계속 표시하세요.
 
+## Angular에서 자동 재생 버튼의 이름을 바꾸려면? {#implementation}
+
+`krds-carousel`의 `playLabel`과 `stopLabel`에 각각 ‘소식 재생’, ‘소식 멈춤’처럼 대상과 동작을 적습니다.
+
 ## API
 
 ## KrdsCarousel

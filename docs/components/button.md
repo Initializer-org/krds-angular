@@ -55,6 +55,12 @@
 
 [민원 신청서에서 본인확인 수단 선택과 입력 검증 연결하기](/guide/application)
 
+## Angular 폼에서 조회와 제출을 함께 쓰려면? {#implementation}
+
+조회 버튼은 `type="button"`과 `(click)`을 사용합니다. 제출 버튼에는 `type="submit"`을 주고 폼의 `(ngSubmit)`에서 처리하세요.
+
+[실습에서 확인하기 — 로그인 상태와 오류 처리](/guide/login)
+
 ## API
 
 ## KrdsButton

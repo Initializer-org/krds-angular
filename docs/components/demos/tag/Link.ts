@@ -8,9 +8,9 @@ import { KrdsExternalLink, KrdsTag, KrdsTagGroup } from '@krds.ui/angular'
     <div style="display: flex; flex-direction: column; gap: 1rem">
       @for (size of sizes; track size) {
         <div krdsTagGroup [size]="size">
-          <a krdsTag href="#">카테고리</a>
-          <a krdsTag krdsExternal href="https://example.com">외부 링크</a>
-          <a krdsTag href="#">필터 태그</a>
+          <a krdsTag href="/components/">컴포넌트</a>
+          <a krdsTag krdsExternal href="https://www.krds.go.kr/">KRDS</a>
+          <a krdsTag href="/guide/data-lookup">조회 예제</a>
         </div>
       }
     </div>

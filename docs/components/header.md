@@ -22,6 +22,10 @@
 
 공통 헤더 앞에 [건너뛰기 링크](/components/skip-link)를 두면 키보드로 바로 본문에 갈 수 있습니다. 이동 대상은 각 페이지에 하나만 둡니다.
 
+## Angular에서 로고와 모바일 메뉴를 구분하려면? {#implementation}
+
+`krdsHeaderBranding`을 로고 영역에 붙이고 모바일 메뉴에는 `krdsHeaderMobile`을 붙입니다. 두 영역을 모두 `header krdsHeader` 안에 둡니다.
+
 ## API
 
 ## KrdsHeader

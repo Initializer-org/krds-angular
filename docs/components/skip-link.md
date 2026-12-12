@@ -22,6 +22,10 @@
 
 대상 ID가 실제 본문에 한 번만 있는지 확인하세요. 링크를 [헤더](/components/header) 앞에 두고 Tab과 Enter 키로 실행한 뒤 다음 초점이 본문에 오는지 점검합니다.
 
+## Angular에서 본문이 라우트마다 달라지면 어떻게 연결하나요? {#implementation}
+
+`krdsSkipLink` 안에 `href="#content"`를 사용하고 `router-outlet`을 감싸는 공통 본문에 `id="content"`를 지정합니다.
+
 ## API
 
 ## KrdsSkipLink

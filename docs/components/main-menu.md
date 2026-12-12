@@ -42,6 +42,10 @@ PC 메가 메뉴는 1024px 이상 화면에서만 표시됩니다. 미리보기�
 
 PC 메가 메뉴는 너비가 1024px 이상일 때 표시됩니다. 좁은 화면에서는 [헤더](/components/header)의 메뉴 열기 버튼과 모바일 메뉴를 연결하고 열림 상태를 확인하세요.
 
+## Angular에서 PC와 모바일에 메뉴 데이터를 공유하려면? {#implementation}
+
+두 `krds-main-menu`에 같은 `[items]`를 전달합니다. 모바일에만 `variant="mobile"`을 지정하고 `[(open)]`으로 드로어를 관리하세요.
+
 ## API
 
 ## KrdsMainMenu

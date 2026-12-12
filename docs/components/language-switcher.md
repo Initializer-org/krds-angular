@@ -32,6 +32,10 @@
 
 언어 선택 후 번역 리소스를 바꾸거나 대응하는 언어별 경로로 이동하는 처리는 앱에서 합니다. [헤더](/components/header)와 본문, 문서의 `lang` 값도 함께 갱신하세요.
 
+## Angular에서 언어 선택을 시그널에 연결하려면? {#implementation}
+
+`[languages]`의 `code`와 일치하는 값으로 시그널을 초기화하고 `[(language)]`에 연결합니다. 변경된 코드는 번역 서비스에 전달하세요.
+
 ## API
 
 ## KrdsLanguageSwitcher

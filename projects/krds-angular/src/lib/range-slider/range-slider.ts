@@ -71,8 +71,11 @@ export class KrdsRangeSlider {
   readonly label = input.required<string>()
   /** 레이블을 화면에서 숨김 (화면낭독기는 읽음) */
   readonly hideLabel = input(false, { transform: booleanAttribute })
+  /** 슬라이더 범위의 최솟값 */
   readonly min = input(0, { transform: numberAttribute })
+  /** 슬라이더 범위의 최댓값 */
   readonly max = input(100, { transform: numberAttribute })
+  /** 한 번에 이동할 값의 간격 */
   readonly step = input(1, { transform: numberAttribute })
   /** 값을 글자로 (예: v => v + 'px') */
   readonly valueText = input<(value: number) => string>()

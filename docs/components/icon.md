@@ -21,3 +21,7 @@ Angular에서는 KRDS 스타일시트를 불러온 뒤 `svg-icon`과 `ico-help` 
 ## 아이콘만 있는 버튼에 이름을 어떻게 붙이나요? {#usage-tip}
 
 돋보기 모양만으로 동작을 전달하기 어렵습니다. [버튼](/components/button)에 ‘검색’처럼 동작을 설명하는 접근 가능한 이름을 주고 장식 아이콘은 중복해서 읽히지 않게 합니다.
+
+## Angular에서 도움말 아이콘을 쓰려면 무엇을 가져오나요? {#implementation}
+
+KRDS 스타일을 앱에 포함한 후 `<i class="svg-icon ico-help" aria-hidden="true"></i>`를 사용합니다. 버튼 이름은 별도의 텍스트로 제공합니다.

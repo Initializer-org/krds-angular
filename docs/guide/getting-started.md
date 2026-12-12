@@ -1,5 +1,5 @@
 ---
-title: KRDS Angular 설치와 시작하기
+title: 설치와 시작하기
 description: '@krds.ui/angular 설치, Angular 20·21·22 요구사항, 스타일 설정, standalone 컴포넌트와 폼 연동 방법을 안내합니다.'
 ---
 
@@ -90,3 +90,9 @@ KRDS 고대비 모드는 `<html>`의 `data-krds-mode="high-contrast"`로 켭니�
 패키지 선택, 폼 연동, 접근성 검증 범위는 [자주 묻는 질문](/guide/faq)에서 확인할 수 있습니다.
 
 [민원 신청서 만들기](/guide/application)에서 입력 검증과 본인확인 수단 선택을 실습하고, [AI로 개발하기](/guide/ai)에서 예제와 API가 포함된 문서를 확인하세요.
+
+## 실습 예제
+
+- [로그인 폼과 오류 처리](/guide/login)에서 중복 제출을 막고 입력 오류를 표시합니다.
+- [데이터 조회와 재시도](/guide/data-lookup)에서 빈 결과와 통신 실패를 구분합니다.
+- [다단계 신청서 만들기](/guide/multi-step)에서 이전 단계로 돌아가도 초안을 유지합니다.

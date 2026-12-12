@@ -26,6 +26,10 @@
 
 신청 자격처럼 먼저 읽을 항목만 열어 두고 나머지는 제목만 보여 주세요. 보충 설명 하나만 접을 때는 [디스클로저](/components/disclosure)가 간단합니다.
 
+## Angular에서 처음부터 한 항목을 펼치려면? {#implementation}
+
+`[(open)]`에 연결한 시그널의 초기값을 해당 `krds-accordion-item`의 `value`로 지정합니다. 모두 닫으려면 `null`을 넣습니다.
+
 ## API
 
 ## KrdsAccordion

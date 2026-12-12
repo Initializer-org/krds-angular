@@ -46,6 +46,10 @@
 
 선택한 탭에 대응하는 패널이 실제로 렌더링되는지, 식별자가 정확히 일치하는지 확인하세요. 여러 내용을 동시에 펼쳐 보려면 [아코디언](/components/accordion)을 사용합니다.
 
+## Angular에서 탭 패널이 렌더링되지 않으면 무엇을 확인하나요? {#implementation}
+
+탭 항목의 `id`와 `ng-template`의 `krdsTabPanel` 값이 같은지 확인합니다. standalone 컴포넌트의 `imports`에 패널 디렉티브도 포함하세요.
+
 ## API
 
 ## KrdsTabs

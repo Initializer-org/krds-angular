@@ -62,6 +62,10 @@
 
 파일 선택과 서버 저장은 별도 단계입니다. 전송 중에는 [스피너](/components/spinner)를 표시하고 서버가 저장을 확인한 파일만 완료로 표시하세요. 실패한 파일은 다시 선택하거나 재시도할 수 있게 합니다.
 
+## Angular에서 새로 선택한 파일만 전송하려면? {#implementation}
+
+`(fileAdded)="upload($event)"`에서 받은 `KrdsFileInfo`의 `file`을 `FormData`에 담아 보냅니다. 응답이 오면 `[(files)]`에 연결한 시그널에서 해당 ID의 상태만 갱신합니다.
+
 ## API
 
 ## KrdsFileUpload

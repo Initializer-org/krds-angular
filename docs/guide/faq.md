@@ -1,5 +1,5 @@
 ---
-title: KRDS Angular 자주 묻는 질문
+title: 자주 묻는 질문
 description: 'KRDS Angular의 설치 패키지명, Angular 20·21·22 지원, standalone 사용법, 폼 연동, 스타일과 접근성 검증 범위를 설명합니다.'
 ---
 

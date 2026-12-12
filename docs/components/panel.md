@@ -32,6 +32,10 @@
 
 단계를 따라가며 참고할 설명은 패널에 둡니다. 사용자가 확인 후에만 다음 작업으로 넘어가야 한다면 [모달](/components/modal)을 선택합니다.
 
+## Angular에서 패널이 고정 헤더와 겹치면 어떻게 하나요? {#implementation}
+
+`headerInnerSelector`에 실제 헤더 내부 요소의 선택자를 지정합니다. 상단 배너를 쓰면 `headerTopSelector`도 배너의 위치에 맞게 바꾸세요.
+
 ## API
 
 ## KrdsPanel

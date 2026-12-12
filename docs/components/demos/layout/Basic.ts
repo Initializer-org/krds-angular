@@ -27,10 +27,16 @@ const sideItem = (depth4: number): KrdsSideNavItem => ({
     {
       text: '3Depth-menu',
       popupTitle: '3Depth-title',
-      subItems: Array.from({ length: depth4 }, () => ({ text: '4Depth', href: '#!' }))
+      subItems: [
+        { text: '로그인', href: '/guide/login' },
+        { text: '단계 이동', href: '/guide/multi-step' },
+        { text: '설치', href: '/guide/getting-started' },
+        { text: '질문 모음', href: '/guide/faq' },
+        { text: 'AI 문서', href: '/guide/ai' }
+      ].slice(0, depth4)
     },
-    { text: '3Depth-link', href: '#!' },
-    { text: '3Depth-link', href: '#!' }
+    { text: '신청서', href: '/guide/application' },
+    { text: '조회', href: '/guide/data-lookup' }
   ]
 })
 
@@ -63,8 +69,8 @@ const sideItem = (depth4: number): KrdsSideNavItem => ({
         <div krdsHeaderUtility>
           <ul class="utility-list">
             <li>
-              <a href="#!" class="krds-btn small text" target="_blank" title="새 창 열기">
-                메뉴명 <i class="svg-icon ico-go" aria-hidden="true"></i>
+              <a href="https://www.krds.go.kr/" class="krds-btn small text" target="_blank" title="새 창 열기">
+                KRDS <i class="svg-icon ico-go" aria-hidden="true"></i>
               </a>
             </li>
             <li>
@@ -75,8 +81,8 @@ const sideItem = (depth4: number): KrdsSideNavItem => ({
                 <div class="drop-menu">
                   <div class="drop-in">
                     <ul class="drop-list">
-                      <li><a href="#!" class="item-link">메뉴명</a></li>
-                      <li><a href="#!" class="item-link">메뉴명</a></li>
+                      <li><a href="/guide/ai" class="item-link">AI 문서</a></li>
+                      <li><a href="/components/input" class="item-link">입력 필드</a></li>
                     </ul>
                   </div>
                 </div>
@@ -86,11 +92,11 @@ const sideItem = (depth4: number): KrdsSideNavItem => ({
         </div>
         <div krdsHeaderBranding>
           <h2 class="logo">
-            <a href="#!"><span class="sr-only">KRDS - Korea Design System</span></a>
+            <a href="/"><span class="sr-only">KRDS - Korea Design System</span></a>
           </h2>
           <div class="header-actions">
             <button type="button" class="btn-navi sch" title="통합검색 레이어">통합검색</button>
-            <a href="#!" class="btn-navi login">로그인</a>
+            <a href="/guide/login" class="btn-navi login">로그인</a>
             <button type="button" class="btn-navi join">회원가입</button>
             <button
               type="button"
@@ -140,7 +146,7 @@ const sideItem = (depth4: number): KrdsSideNavItem => ({
             </div>
             <div class="link-sns">
               @for (item of sns; track item.icon) {
-                <a href="#!" class="krds-btn xlarge icon border" target="_blank" title="새 창 열기">
+                <a [href]="item.href" class="krds-btn xlarge icon border" target="_blank" title="새 창 열기">
                   <span class="sr-only">{{ item.name }}</span>
                   <i class="svg-icon" [class]="item.icon" aria-hidden="true"></i>
                 </a>
@@ -151,9 +157,9 @@ const sideItem = (depth4: number): KrdsSideNavItem => ({
         <div krdsFooterBottom>
           <div class="f-btm-text">
             <div class="f-menu">
-              <a href="#!" class="point">개인정보처리방침</a>
-              <a href="#!">저작권 정책</a>
-              <a href="#!">웹 접근성 품질인증 마크 획득</a>
+              <a href="/guide/getting-started" class="point">시작하기</a>
+              <a href="/guide/faq">자주 묻는 질문</a>
+              <a href="/guide/ai">AI 개발 지침</a>
             </div>
             <p class="f-copy">© 2023 National Health Insurance Service. All rights reserved.</p>
           </div>
@@ -165,17 +171,17 @@ const sideItem = (depth4: number): KrdsSideNavItem => ({
 })
 export default class LayoutBasic {
   readonly menu: KrdsMainMenuItem[] = [
-    { text: '1Depth', subItems: [{ text: '2Depth-menu', items: [{ text: '3Depth-menu', href: '#!' }] }] },
-    { text: '1Depth', subItems: [{ text: '2Depth-menu', items: [{ text: '3Depth-menu', href: '#!' }] }] },
-    { text: '링크(anchor)', href: '#!' }
+    { text: '1Depth', subItems: [{ text: '2Depth-menu', items: [{ text: '단계 이동', href: '/guide/multi-step' }] }] },
+    { text: '1Depth', subItems: [{ text: '2Depth-menu', items: [{ text: '질문 모음', href: '/guide/faq' }] }] },
+    { text: '설치', href: '/guide/getting-started' }
   ]
   readonly menuOpen = signal(false)
   readonly sideMenu = signal([sideItem(5), sideItem(3), sideItem(3)])
   readonly sns = [
-    { name: '인스타그램', icon: 'ico-instagram' },
-    { name: '유튜브', icon: 'ico-youtube' },
-    { name: 'X', icon: 'ico-sns-x' },
-    { name: '페이스북', icon: 'ico-facebook' },
-    { name: '블로그', icon: 'ico-blog' }
+    { name: '인스타그램', icon: 'ico-instagram', href: 'https://www.instagram.com/' },
+    { name: '유튜브', icon: 'ico-youtube', href: 'https://www.youtube.com/' },
+    { name: 'X', icon: 'ico-sns-x', href: 'https://x.com/' },
+    { name: '페이스북', icon: 'ico-facebook', href: 'https://www.facebook.com/' },
+    { name: '블로그', icon: 'ico-blog', href: 'https://blog.naver.com/' }
   ]
 }

@@ -30,6 +30,10 @@
 
 필수 형식과 제한은 [입력 필드](/components/input) 근처에 항상 보여 주세요. 용어의 뜻이나 제출 기관을 찾는 방법처럼 필요한 사람만 읽을 내용은 도움말에 넣습니다.
 
+## Angular에서 도움말 안에 이동 링크를 넣으려면? {#implementation}
+
+`krds-contextual-help`에 `heading`을 주고 내부에 실제 `href`가 있는 앵커를 넣습니다. 열었을 때 첫 번째 링크에 초점이 가는지 확인하세요.
+
 ## API
 
 ## KrdsContextualHelp

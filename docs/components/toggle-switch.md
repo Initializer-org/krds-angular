@@ -20,6 +20,10 @@
 
 즉시 적용되는 설정에 사용하고 저장 요청이 실패하면 원래 값으로 복구한 뒤 이유를 알려 주세요. 제출할 때 한꺼번에 반영하는 항목에는 [체크박스](/components/checkbox)가 어울립니다.
 
+## Angular에서 스위치와 폼 값을 동기화하려면? {#implementation}
+
+`krds-toggle-switch` 안의 `input type="checkbox" krdsControl`에 `[(ngModel)]`을 연결합니다. 폼 안에서는 입력에 고유한 `name`도 지정하세요.
+
 ## API
 
 ## KrdsToggleSwitch

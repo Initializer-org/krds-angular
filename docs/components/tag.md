@@ -38,6 +38,10 @@
 
 태그를 지울 때 실제 필터 값도 초기화하고 결과를 다시 조회하세요. [체크박스](/components/checkbox)와 태그가 같은 상태를 참조하면 두 표시가 어긋나지 않습니다.
 
+## Angular에서 한 태그만 삭제하려면? {#implementation}
+
+`@for`로 렌더링한 `krds-tag`에 `(remove)="removeTag(tag.id)"`를 지정합니다. 시그널 배열에서 전달받은 ID만 제외합니다.
+
 ## API
 
 ## KrdsTag

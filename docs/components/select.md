@@ -40,6 +40,12 @@
 
 옵션이 적고 비교가 중요하다면 [라디오 버튼](/components/radio)으로 모두 표시합니다. 지역 목록처럼 항목이 많아 공간을 차지할 때 선택 상자를 씁니다.
 
+## Angular에서 옵션을 동적으로 만들려면? {#implementation}
+
+`select krdsSelect` 안에서 `@for`로 옵션을 반복하고 `track`에 고유 코드를 사용합니다. 각 `option`의 `[value]`에 제출할 코드를 연결합니다.
+
+[실습에서 확인하기 — 다단계 신청서와 입력값 유지](/guide/multi-step)
+
 ## API
 
 ## KrdsSelect

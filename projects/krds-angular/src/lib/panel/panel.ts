@@ -43,6 +43,7 @@ export class KrdsPanel {
   readonly open = model(false)
   /** 높이만큼 비켜 갈 공식 배너·헤더 */
   readonly headerTopSelector = input('#krds-masthead')
+  /** 고정 헤더의 높이를 계산할 때 참조하는 내부 요소의 CSS 선택자 */
   readonly headerInnerSelector = input('#krds-header .header-in')
 
   protected readonly headerOffset = signal(0)

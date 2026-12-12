@@ -22,6 +22,10 @@
 
 중단되는 서비스와 시간을 본문 첫머리에 적고 대체 접수 방법은 [링크](/components/link)로 연결합니다. 링크를 열지 않아도 영향 범위를 알 수 있어야 합니다.
 
+## Angular에서 점검 상세 페이지가 없으면 어떻게 하나요? {#implementation}
+
+`message`에 필요한 안내를 모두 적고 `linkHref`를 생략합니다. 상세 페이지가 준비되면 `linkHref`와 `linkText`를 함께 지정하세요.
+
 ## API
 
 ## KrdsCriticalAlerts

@@ -18,6 +18,10 @@
 
 목차의 `#process`와 본문 제목의 `id="process"`처럼 철자와 대소문자를 맞추고 중복 ID를 제거하세요. 페이지 간 이동에는 [사이드 메뉴](/components/side-navigation)를 사용합니다.
 
+## Angular에서 목차 이동 후 제목이 헤더에 가려지면 어떻게 하나요? {#implementation}
+
+`headerInnerSelector`가 실제 고정 헤더의 내부 요소를 찾도록 CSS 선택자를 지정합니다. 상단 배너도 있으면 `headerTopSelector`를 함께 확인하세요.
+
 ## API
 
 ## KrdsInPageNavigation

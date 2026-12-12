@@ -9,7 +9,7 @@ import { KrdsTag, KrdsTagGroup } from '@krds.ui/angular'
       @for (tag of tags(); track tag) {
         <krds-tag (remove)="remove(tag, $event)">{{ tag }}</krds-tag>
       }
-      <a krdsTag href="#">링크 태그</a>
+      <a krdsTag href="/components/link">링크</a>
     </div>
   `
 })

@@ -28,6 +28,10 @@
 
 파일이나 페이지의 주소가 있다면 링크를 사용하고 목적지를 문구에 포함합니다. 저장 요청이나 대화 상자 열기처럼 현재 화면에서 실행할 동작에는 [버튼](/components/button)을 사용합니다.
 
+## Angular에서 새 창 링크의 동작을 통일하려면? {#implementation}
+
+외부 주소를 쓰는 앵커에 `krdsExternal`을 적용합니다. `krdsLink`는 링크 스타일을, `krdsExternal`은 새 창 동작을 담당합니다.
+
 ## API
 
 ## KrdsLink

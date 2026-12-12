@@ -40,6 +40,10 @@
 
 ‘잘못된 값’보다 ‘연락처는 숫자 11자리로 입력하세요’처럼 고칠 방법을 적습니다. 오류를 해당 [입력 필드](/components/input)와 연결해 다시 찾기 쉽게 합니다.
 
+## Angular에서 입력 도중 오류가 너무 일찍 보이면 어떻게 하나요? {#implementation}
+
+컨트롤의 `invalid`와 `touched`를 함께 확인한 뒤 `state="error"`와 오류용 `hint`를 표시하세요. 제출 시에는 `markAllAsTouched()`로 누락 항목을 드러낼 수 있습니다.
+
 ## API
 
 ## KrdsFormGroup

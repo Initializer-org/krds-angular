@@ -107,9 +107,7 @@ const CONTROLS = 'a, button, input, select, textarea, label'
     <table class="tbl" [class]="tableClass()">
       @if (caption()) {
         <caption>
-          {{
-            caption()
-          }}
+          {{ caption() }}
         </caption>
       }
       @if (colWidths(); as widths) {

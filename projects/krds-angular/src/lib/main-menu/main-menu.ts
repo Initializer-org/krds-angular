@@ -366,8 +366,7 @@ let nextId = 0
                                             <span class="sr-only">이전화면</span><i class="svg-icon ico-angle left"></i>
                                           </button>
                                           <button type="button" class="krds-btn icon trigger-close" (click)="closeDepth4()">
-                                            <span class="sr-only">{{ closeLabel() }}</span
-                                            ><i class="svg-icon ico-popup-close"></i>
+                                            <span class="sr-only">{{ closeLabel() }}</span><i class="svg-icon ico-popup-close"></i>
                                           </button>
                                         </div>
                                         <div class="depth4-body">
@@ -405,8 +404,7 @@ let nextId = 0
             <ng-content select="[krdsMainMenuBottom]" />
           </div>
           <button type="button" id="close-nav" class="krds-btn medium icon" (click)="open.set(false)">
-            <span class="sr-only">{{ closeLabel() }}</span
-            ><i class="svg-icon ico-popup-close"></i>
+            <span class="sr-only">{{ closeLabel() }}</span><i class="svg-icon ico-popup-close"></i>
           </button>
         </div>
       </div>
@@ -431,8 +429,7 @@ let nextId = 0
             @if (titleLink) {
               {{ title }}
               <a class="krds-btn link basic small" [href]="titleLink.href">
-                <span class="underline">{{ titleLink.text || '바로가기' }}</span
-                ><i class="svg-icon ico-angle right"></i>
+                <span class="underline">{{ titleLink.text || '바로가기' }}</span><i class="svg-icon ico-angle right"></i>
               </a>
             } @else {
               <span>{{ title }}</span>

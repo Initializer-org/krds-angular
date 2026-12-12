@@ -122,11 +122,9 @@ const openCalendars = new Set<() => void>()
           <div class="calendar-table-wrap">
             <table class="calendar-tbl">
               <caption>
-                {{
-                  year()
+                {{ year()
                 }}년
-                {{
-                  pad(month())
+                {{ pad(month())
                 }}월
               </caption>
               <thead>

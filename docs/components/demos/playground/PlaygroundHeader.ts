@@ -56,9 +56,7 @@ const pages = groups.flatMap(group => group.items.map(item => ({ ...item, catego
             <krds-language-switcher [languages]="languages" [(language)]="language" (keydown)="moveLanguage($event)">
               <span class="sr-only">안내 언어 </span>{{ currentLanguage() }}
               <div krdsLanguageTop>
-                <p class="current-laguage">
-                  <span>플레이그라운드 소개 언어</span><strong>{{ currentLanguage() }}</strong>
-                </p>
+                <p class="current-laguage"><span>플레이그라운드 소개 언어</span><strong>{{ currentLanguage() }}</strong></p>
               </div>
             </krds-language-switcher>
           </li>
@@ -108,9 +106,7 @@ const pages = groups.flatMap(group => group.items.map(item => ({ ...item, catego
       <ul aria-label="컴포넌트 검색 결과">
         @for (item of results(); track item.href) {
           <li>
-            <a [href]="item.href"
-              >{{ item.text }} <span>{{ item.category }}</span></a
-            >
+            <a [href]="item.href">{{ item.text }} <span>{{ item.category }}</span></a>
           </li>
         }
       </ul>

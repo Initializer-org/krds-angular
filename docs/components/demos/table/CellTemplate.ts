@@ -26,9 +26,7 @@ interface Row {
       </ng-template>
       <ng-template krdsHeader="action"><span class="sr-only">관리</span></ng-template>
       <ng-template krdsCell="action" [krdsCellOf]="rows" let-row>
-        <button krdsButton text size="small">
-          상세 보기<span class="sr-only">: {{ row.title }}</span>
-        </button>
+        <button krdsButton text size="small">상세 보기<span class="sr-only">: {{ row.title }}</span></button>
       </ng-template>
     </krds-table>
   `

@@ -1,0 +1,25 @@
+---
+title: KRDS Angular AI 도구용 문서와 개발 지침
+description: 'KRDS Angular의 AI 개발 지침과 llms.txt, llms-full.txt를 이용해 컴포넌트 예제와 API, 원문 주소를 확인하는 방법입니다.'
+---
+
+# AI로 개발하기
+
+KRDS Angular의 [문서 목차](/llms.txt)에서 컴포넌트를 찾고 [전체 문서](/llms-full.txt)에서 예제 코드와 API를 확인하세요. 문서마다 원문 주소가 있어 생성된 코드의 근거를 비교할 수 있습니다.
+
+## 프로젝트에는 무엇을 추가하나요?
+
+<a href="/ai/guidelines.md" download>개발 지침</a>에서 필요한 규칙을 프로젝트의 `AGENTS.md` 등에 합치세요. Cursor에서는 <a href="/ai/krds-angular.mdc" download>규칙 파일</a>을 `.cursor/rules/`에 저장할 수 있습니다. 기존 지침과 겹치는 부분과 적용 범위를 먼저 확인하세요.
+
+## 예제 코드를 요청하려면 어떻게 하나요?
+
+다음처럼 패키지와 확인할 원문을 지정하세요.
+
+```text
+@krds.ui/angular로 신청인 이름과 본인확인 수단을 받는 폼을 작성해 줘.
+https://angular.krds.initializer.org/ai/guidelines.md 지침과
+https://angular.krds.initializer.org/llms-full.txt의 입력, 라디오, 버튼 API를 사용해 줘.
+빈 이름과 미선택 오류를 처리하고 참고한 원문 링크를 함께 알려 줘.
+```
+
+생성된 코드를 [민원 신청서 예제](/guide/application)와 대조하고 설치된 버전의 타입으로 확인하세요. 이 파일들은 개발 도구에 문맥을 제공하며 검색 노출이나 AI 인용을 보장하지 않습니다.

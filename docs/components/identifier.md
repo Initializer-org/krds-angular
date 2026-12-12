@@ -1,6 +1,6 @@
 # 운영기관 식별자 Identifier
 
-운영기관 식별자는 디지털 정부서비스에 대한 신뢰성을 위해 서비스 운영 및 관리 주체를 안내하는 요소로 공식 배너, 푸터와 함께 서비스의 일관성, 브랜드를 확인할 수 있는 핵심 요소이다.
+`krdsIdentifier`를 붙인 요소에 운영기관을 적고 `logoLabel`로 로고의 접근 가능한 이름을 지정합니다.
 
 ## 기본
 
@@ -9,6 +9,10 @@
 <div class="demo vp-raw"><AngularDemo name="identifier/Basic" /></div>
 
 <<< ./demos/identifier/Basic.ts
+
+## 서비스 이름과 운영기관 이름이 다르면 무엇을 쓰나요? {#usage-tip}
+
+운영 책임이 있는 기관의 정식 명칭을 씁니다. 문의 주소와 담당 부서는 [푸터](/components/footer)에 적어 누구에게 연락해야 하는지 알려 주세요.
 
 ## API
 

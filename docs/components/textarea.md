@@ -1,6 +1,6 @@
 # 텍스트 영역 Textarea
 
-텍스트 영역은 사용자가 키보드로 글자, 숫자, 기호 등이 조합된 여러 줄의 텍스트를 입력하는 경우에 사용하는 요소이다.
+기본 텍스트 영역에 `krdsInput`을 붙이고 `krds-form-group`을 사용해 여러 줄 입력의 도움말과 오류를 표시합니다.
 
 ## 기본
 
@@ -13,6 +13,10 @@ KRDS 스타일은 텍스트 영역의 크기 조절을 막아 둡니다(`resize:
 <div class="demo vp-raw"><AngularDemo name="textarea/Basic" /></div>
 
 <<< ./demos/textarea/Basic.ts
+
+## 글자 수 제한을 넘겼을 때 입력한 내용을 지워야 하나요? {#usage-tip}
+
+작성한 내용은 유지하고 허용 길이와 초과한 글자 수를 알려 주세요. 이름처럼 한 줄이면 충분한 항목은 [입력 필드](/components/input)를 사용합니다.
 
 ## API
 

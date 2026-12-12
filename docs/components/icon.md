@@ -1,6 +1,6 @@
 # 아이콘 Icon
 
-KRDS SVG 아이콘은 별도 컴포넌트 없이 KRDS CSS 클래스로 표시한다. svg-icon 클래스와 아이콘 클래스명(ico-\*)을 함께 지정하며, 실제 그래픽은 스타일 시트의 svg-icon 마스크로 렌더링된다.
+Angular에서는 KRDS 스타일시트를 불러온 뒤 `svg-icon`과 `ico-help` 같은 클래스를 함께 써서 아이콘을 표시합니다.
 
 ## 기본
 
@@ -17,3 +17,7 @@ KRDS SVG 아이콘은 별도 컴포넌트 없이 KRDS CSS 클래스로 표시한
 <div class="demo vp-raw"><AngularDemo name="icon/Gallery" /></div>
 
 <<< ./demos/icon/Gallery.ts
+
+## 아이콘만 있는 버튼에 이름을 어떻게 붙이나요? {#usage-tip}
+
+돋보기 모양만으로 동작을 전달하기 어렵습니다. [버튼](/components/button)에 ‘검색’처럼 동작을 설명하는 접근 가능한 이름을 주고 장식 아이콘은 중복해서 읽히지 않게 합니다.

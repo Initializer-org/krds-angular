@@ -1,6 +1,6 @@
 # 텍스트 목록 Text list
 
-텍스트 목록은 계층 구조가 있는 텍스트 블록을 읽기 쉽게 구성한 것이다.
+`ul` 또는 `ol`에 `krdsTextList`를 붙이고 `variant`로 글머리표나 번호 스타일을 정합니다.
 
 ## 기본 (대시)
 
@@ -17,6 +17,10 @@
 <div class="demo vp-raw"><AngularDemo name="text-list/Ordered" /></div>
 
 <<< ./demos/text-list/Ordered.ts
+
+## 준비물과 신청 절차는 같은 목록으로 쓰나요? {#usage-tip}
+
+순서가 없는 준비물은 글머리표로, 순서대로 따라야 하는 절차는 번호로 표시합니다. 사용자가 지금 어느 절차에 있는지도 보여 줘야 하면 [단계 표시기](/components/step-indicator)를 사용하세요.
 
 ## API
 

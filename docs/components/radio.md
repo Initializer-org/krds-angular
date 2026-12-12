@@ -1,6 +1,6 @@
 # 라디오 버튼 Radio button
 
-라디오 버튼은 사용자가 여러 개의 옵션 중 하나만 선택할 수 있도록 하는 경우에 사용한다. 즉, 라디오 버튼 옵션의 선택은 상호배타적이므로 한 개의 옵션을 선택하면 다른 옵션은 자동으로 선택 해제된다.
+`krds-radio` 안에 `krdsControl`을 붙인 기본 라디오 입력을 두고 같은 폼 컨트롤에 연결해 한 가지 수단을 선택합니다.
 
 ## 기본
 
@@ -11,6 +11,12 @@
 <div class="demo vp-raw"><AngularDemo name="radio/Basic" /></div>
 
 <<< ./demos/radio/Basic.ts
+
+## 인증 수단을 바꿔도 이전 선택이 남는 이유는 무엇인가요? {#usage-tip}
+
+하나의 그룹에 같은 이름을 주고 각 항목에는 다른 값을 지정하세요. 여러 수단을 동시에 선택하도록 허용한다면 [체크박스](/components/checkbox)를 사용합니다.
+
+[민원 신청서에서 본인확인 수단 선택과 입력 검증 연결하기](/guide/application)
 
 ## API
 

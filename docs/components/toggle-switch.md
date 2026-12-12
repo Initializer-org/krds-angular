@@ -1,6 +1,6 @@
 # 토글 스위치 Toggle switch
 
-토글은 상호 배타적인 두 가지 상태를 전환하는 데 사용되는 요소이다.
+`krds-toggle-switch`에 `krdsControl`을 적용한 체크박스를 넣어 설정의 켜짐 상태를 폼과 연결합니다.
 
 ## 기본
 
@@ -15,6 +15,10 @@
 <div class="demo vp-raw"><AngularDemo name="toggle-switch/Sizes" /></div>
 
 <<< ./demos/toggle-switch/Sizes.ts
+
+## 스위치를 바꾸면 바로 저장해야 하나요? {#usage-tip}
+
+즉시 적용되는 설정에 사용하고 저장 요청이 실패하면 원래 값으로 복구한 뒤 이유를 알려 주세요. 제출할 때 한꺼번에 반영하는 항목에는 [체크박스](/components/checkbox)가 어울립니다.
 
 ## API
 

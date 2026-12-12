@@ -1,6 +1,6 @@
 # 폼 그룹 Form group
 
-`<krds-form-group>`은 입력 요소 하나와 그 레이블·도움말을 묶는 `.form-group` 영역입니다. 안에 넣은 입력 요소(`krdsInput`·`krdsSelect`·`krdsControl`)에 레이블과 도움말을 자동으로 연결합니다. [텍스트 입력 필드](/components/input), [텍스트 영역](/components/textarea), [셀렉트](/components/select), [날짜 입력 필드](/components/date-input) 등과 함께 씁니다.
+`krds-form-group`의 `label`과 `hint`에 필드 이름과 안내를 지정하고 검증 실패 시 `state="error"`로 표시합니다.
 
 ## 기본
 
@@ -35,6 +35,10 @@
 ## 입력 필드 안 버튼과 로딩
 
 `withButton`·`deleteButton`으로 입력 필드 안에 버튼을 두고, `loading`으로 스피너를 표시합니다. 예제는 [텍스트 입력 필드](/components/input)에 있습니다.
+
+## 입력 오류가 나면 어떤 문구를 보여 주나요? {#usage-tip}
+
+‘잘못된 값’보다 ‘연락처는 숫자 11자리로 입력하세요’처럼 고칠 방법을 적습니다. 오류를 해당 [입력 필드](/components/input)와 연결해 다시 찾기 쉽게 합니다.
 
 ## API
 

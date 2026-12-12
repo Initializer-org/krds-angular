@@ -1,6 +1,6 @@
 # 맥락적 도움말 Contextual help
 
-컴포넌트 주변에 배치되어 해당 컴포넌트의 상태나 관련된 상세 정보를 제공하는 컴포넌트이다. 맥락적 도움말은 정보 아이콘이나 도움 아이콘 버튼을 통해 사용자가 요청하는 경우에만 화면에 표시된다.
+`krds-contextual-help`에 `heading`을 지정하고 내용으로 풀이와 참고 링크를 전달해 필드별 도움말을 만듭니다.
 
 ## 기본
 
@@ -25,6 +25,10 @@
 <div class="demo vp-raw"><AngularDemo name="contextual-help/HelpIcon" /></div>
 
 <<< ./demos/contextual-help/HelpIcon.ts
+
+## 입력 조건은 도움말 안에만 넣어도 되나요? {#usage-tip}
+
+필수 형식과 제한은 [입력 필드](/components/input) 근처에 항상 보여 주세요. 용어의 뜻이나 제출 기관을 찾는 방법처럼 필요한 사람만 읽을 내용은 도움말에 넣습니다.
 
 ## API
 

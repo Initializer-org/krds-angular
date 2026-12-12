@@ -1,6 +1,6 @@
 # 텍스트 입력 필드 Text input
 
-텍스트 입력 필드는 사용자가 키보드로 글자, 숫자, 기호 등이 조합된 한 줄의 짧은 텍스트를 입력하는 경우에 사용하는 요소이다.
+기본 입력란에 `krdsInput`을 붙여 폼 컨트롤과 연결하고 `krds-form-group`으로 레이블과 도움말을 표시합니다.
 
 ## 기본
 
@@ -43,6 +43,12 @@
 <div class="demo vp-raw"><AngularDemo name="input/IconButtons" /></div>
 
 <<< ./demos/input/IconButtons.ts
+
+## 입력 예시를 레이블 대신 써도 되나요? {#usage-tip}
+
+예시 문구는 입력을 시작하면 사라지므로 필드 이름은 계속 보이게 합니다. 줄바꿈이 필요한 문의 내용은 [텍스트 영역](/components/textarea)에 받습니다.
+
+[민원 신청서에서 본인확인 수단 선택과 입력 검증 연결하기](/guide/application)
 
 ## API
 

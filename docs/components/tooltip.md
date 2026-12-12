@@ -1,6 +1,6 @@
 # 툴팁 Tooltip
 
-툴팁은 요소나 본문 텍스트에 제공되는 짧은 부가 설명이다. 설명이 필요한 대상 또는 별도의 활성화 버튼에 마우스를 올리거나 초점을 이동했을 때 설명 텍스트가 표시된다.
+`krds-tooltip`의 `content`에 설명을 적고 `type`으로 설명을 여는 버튼의 형태를 정합니다.
 
 ## 기본
 
@@ -27,6 +27,10 @@
 <div class="demo vp-raw"><AngularDemo name="tooltip/Box" /></div>
 
 <<< ./demos/tooltip/Box.ts
+
+## 툴팁 안에 자세히 보기 링크를 넣어도 되나요? {#usage-tip}
+
+툴팁에는 짧은 설명만 두세요. 링크나 버튼을 눌러야 한다면 사용자가 안쪽으로 초점을 옮길 수 있는 [상황별 도움말](/components/contextual-help)을 사용합니다.
 
 ## API
 

@@ -1,6 +1,6 @@
 # 셀렉트 Select
 
-셀렉트는 사용자에게 여러 개의 옵션 목록을 팝업으로 제공하여 그 중 한 개의 값을 선택할 수 있도록 하는 경우에 사용한다.
+기본 선택 요소에 `krdsSelect`를 붙여 옵션과 `required`, `disabled`를 HTML 속성으로 관리합니다.
 
 ## 기본
 
@@ -35,6 +35,10 @@
 <div class="demo vp-raw"><AngularDemo name="select/Error" /></div>
 
 <<< ./demos/select/Error.ts
+
+## 선택지가 두세 개뿐이어도 목록을 펼쳐야 하나요? {#usage-tip}
+
+옵션이 적고 비교가 중요하다면 [라디오 버튼](/components/radio)으로 모두 표시합니다. 지역 목록처럼 항목이 많아 공간을 차지할 때 선택 상자를 씁니다.
 
 ## API
 

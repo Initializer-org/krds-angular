@@ -1,6 +1,6 @@
 # 탭 Tab
 
-탭은 버튼을 눌러 상호배타적인 여러 개의 콘텐츠 섹션을 전환할 수 있는 컴포넌트이다. 탭 버튼 목록과 콘텐츠 패널이 수직으로 쌓여 있는 형태로 표현되며, 사용자는 탭을 선택하여 해당 콘텐츠 섹션을 표시할 수 있다.
+`krds-tabs`의 탭 ID를 `krdsTabPanel`에 지정하면 선택한 탭의 Angular 템플릿이 표시됩니다.
 
 ## 기본
 
@@ -41,6 +41,10 @@
 <div class="demo vp-raw"><AngularDemo name="tabs/Controlled" /></div>
 
 <<< ./demos/tabs/Controlled.ts
+
+## 탭을 선택했는데 내용이 비어 있는 이유는 무엇인가요? {#usage-tip}
+
+선택한 탭에 대응하는 패널이 실제로 렌더링되는지, 식별자가 정확히 일치하는지 확인하세요. 여러 내용을 동시에 펼쳐 보려면 [아코디언](/components/accordion)을 사용합니다.
 
 ## API
 

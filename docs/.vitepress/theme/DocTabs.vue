@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRoute } from 'vitepress'
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 /**
  * 컴포넌트 문서의 "개요 / API 레퍼런스" 탭 목록.
@@ -65,9 +65,35 @@ const syncFromLocation = () => {
   if (switched) nextTick(() => target?.scrollIntoView())
 }
 
+// 직접 연 문서에서는 브라우저의 해시 이동 뒤에 예제가 마운트되어 제목이 밀릴 수 있다.
+// 처음 가리킨 문단만 보정하고 사용자가 탐색을 시작하면 더 이상 스크롤하지 않는다.
+let stopTracking: (() => void) | undefined
+function trackInitialAnchor() {
+  const target = hashTarget()
+  const panel = target?.closest<HTMLElement>('.doc-tab-panel')
+  if (!target || panel?.dataset.tab !== 'overview') return
+
+  const controller = new AbortController()
+  const observer = new ResizeObserver(() => {
+    if (target !== hashTarget() || active.value !== 'overview') return stopTracking?.()
+    const top = target.getBoundingClientRect().top
+    if (top < 90 || top > window.innerHeight / 2) target.scrollIntoView({ behavior: 'instant', block: 'center' })
+  })
+  stopTracking = () => {
+    observer.disconnect()
+    controller.abort()
+  }
+  for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange', 'popstate']) {
+    window.addEventListener(event, stopTracking, { passive: true, signal: controller.signal })
+  }
+  observer.observe(panel)
+}
+onBeforeUnmount(() => stopTracking?.())
+
 onMounted(() => {
   syncFromLocation()
   listRef.value?.closest('.doc-tabs')?.setAttribute('data-enhanced', '')
+  trackInitialAnchor()
 })
 // VitePress는 같은 페이지 안 이동(해시·쿼리 변경, 뒤로·앞으로)에서 페이지를 다시 만들지 않고 이 값만 바꾼다
 watch(() => [route.query, route.hash], syncFromLocation)

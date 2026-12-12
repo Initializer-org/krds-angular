@@ -7,7 +7,7 @@ import { KrdsSideNavigation, type KrdsSideNavClick, type KrdsSideNavItem } from 
   template: `
     <nav
       krdsSideNavigation
-      heading="1Depth-title"
+      heading="민원 서비스 안내"
       aria-label="링크가 있는 사이드 메뉴"
       [(items)]="items"
       (itemClick)="onItemClick($event)"
@@ -18,13 +18,13 @@ import { KrdsSideNavigation, type KrdsSideNavClick, type KrdsSideNavItem } from 
 export default class SideNavigationTwoDepthLink {
   readonly items = signal<KrdsSideNavItem[]>([
     { text: '시작하기', href: '/guide/getting-started' },
-    { text: '2Depth-action' },
+    { text: '메뉴 선택 확인' },
     {
-      text: '2Depth-menu',
+      text: '민원 신청',
       subItems: [
         {
-          text: '3Depth-menu',
-          popupTitle: '3Depth-title',
+          text: '온라인 민원',
+          popupTitle: '온라인 민원 바로가기',
           subItems: [
             { text: '로그인', href: '/guide/login' },
             { text: '신청서', href: '/guide/application' },

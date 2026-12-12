@@ -21,12 +21,12 @@ import {
   type KrdsSideNavItem
 } from '@krds.ui/angular'
 
-const sideItem = (depth4: number): KrdsSideNavItem => ({
-  text: '2Depth-menu',
+const sideItem = (text: string, depth4: number): KrdsSideNavItem => ({
+  text,
   subItems: [
     {
-      text: '3Depth-menu',
-      popupTitle: '3Depth-title',
+      text: text + ' 안내',
+      popupTitle: text + ' 바로가기',
       subItems: [
         { text: '로그인', href: '/guide/login' },
         { text: '단계 이동', href: '/guide/multi-step' },
@@ -76,7 +76,7 @@ const sideItem = (depth4: number): KrdsSideNavItem => ({
             <li>
               <div krdsDropdown>
                 <button type="button" class="krds-btn small text drop-btn">
-                  메뉴명 <i class="svg-icon ico-toggle" aria-hidden="true"></i>
+                  이용 안내 <i class="svg-icon ico-toggle" aria-hidden="true"></i>
                 </button>
                 <div class="drop-menu">
                   <div class="drop-in">
@@ -114,7 +114,7 @@ const sideItem = (depth4: number): KrdsSideNavItem => ({
       </header>
       <main id="container">
         <div class="inner in-between">
-          <nav krdsSideNavigation heading="1Depth-title" [(items)]="sideMenu"></nav>
+          <nav krdsSideNavigation heading="민원 서비스 안내" [(items)]="sideMenu"></nav>
           <div class="contents">
             <nav krdsBreadcrumb [items]="[{ text: '홈' }, { text: '컴포넌트' }]"></nav>
             <div class="page-title-wrap">
@@ -171,12 +171,12 @@ const sideItem = (depth4: number): KrdsSideNavItem => ({
 })
 export default class LayoutBasic {
   readonly menu: KrdsMainMenuItem[] = [
-    { text: '1Depth', subItems: [{ text: '2Depth-menu', items: [{ text: '단계 이동', href: '/guide/multi-step' }] }] },
-    { text: '1Depth', subItems: [{ text: '2Depth-menu', items: [{ text: '질문 모음', href: '/guide/faq' }] }] },
+    { text: '민원 서비스', subItems: [{ text: '신청 절차', items: [{ text: '단계 이동', href: '/guide/multi-step' }] }] },
+    { text: '도움말', subItems: [{ text: '이용 안내', items: [{ text: '질문 모음', href: '/guide/faq' }] }] },
     { text: '설치', href: '/guide/getting-started' }
   ]
   readonly menuOpen = signal(false)
-  readonly sideMenu = signal([sideItem(5), sideItem(3), sideItem(3)])
+  readonly sideMenu = signal([sideItem('민원 신청', 5), sideItem('신청 내역', 3), sideItem('이용 안내', 3)])
   readonly sns = [
     { name: '인스타그램', icon: 'ico-instagram', href: 'https://www.instagram.com/' },
     { name: '유튜브', icon: 'ico-youtube', href: 'https://www.youtube.com/' },

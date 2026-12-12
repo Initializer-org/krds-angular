@@ -149,6 +149,22 @@ for (const file of files) {
   }
 }
 assert.deepEqual([...sitemap].sort(), indexed.sort(), 'sitemap과 색인 대상 HTML이 다름')
+const componentArticle = slug => aiFull.split(`원문: ${siteUrl}/components/${slug}\n`)[1]?.split('\n\n---\n\n')[0]
+function checkDefault(slug, name, value) {
+  const html = read(`components/${slug}.html`)
+  const row = html
+    .split(`<code>${name}</code>`)
+    .slice(1)
+    .some(part => part.split('</tr>')[0].includes(`<td><code>${value}</code></td>`))
+  const line = componentArticle(slug)
+    ?.split('\n')
+    .find(text => text.startsWith(`| ${name} | `))
+  assert(row && line?.includes(` | ${value} | `), `${slug}: ${name} 기본값 ${value} 누락`)
+}
+checkDefault('input', 'id', '자동 생성')
+assert(!/^\| .*\$\{\w+\+\+\}/m.test(aiFull), 'API 기본값에 내부 ID 생성식 노출')
+
+assert(!/메뉴명|타이틀 영역|[1-4]Depth|버튼 영역|title1|content1|공지 내용 표시/.test(aiFull), 'AI 문서의 예제 문구를 확인하세요.')
 const button = read('components/button.html')
 assert(/id="doc-panel-api"/.test(button) && /<table\b/.test(button), 'API 표가 정적 HTML에 없음')
 const faq = read('guide/faq.html')

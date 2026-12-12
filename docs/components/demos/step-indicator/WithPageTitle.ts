@@ -6,7 +6,7 @@ import { KrdsStep, KrdsStepIndicator } from '@krds.ui/angular'
   imports: [KrdsStepIndicator, KrdsStep],
   template: `
     <div class="page-title-wrap between">
-      <h2 class="h-tit">타이틀</h2>
+      <h2 class="h-tit">전입신고</h2>
       <ol krdsStepIndicator [current]="2">
         <li krdsStep step="1단계">유의 사항 확인</li>
         <li krdsStep step="2단계">신청인 정보</li>

@@ -34,7 +34,7 @@
 
 `krdsStructuredList` 안에서 `@for (item of items; track item.id)`로 반복합니다. 각 `li`에 `krdsStructuredItem`을 붙이세요.
 
-[실습에서 확인하기 — 데이터 조회와 재시도](/guide/data-lookup)
+[실습에서 확인하기 — 검색 결과를 카드로 전환하기](/guide/data-lookup)
 
 ## API
 

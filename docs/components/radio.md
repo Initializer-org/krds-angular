@@ -22,7 +22,7 @@
 
 `FormsModule`을 가져오고 각 `input krdsControl`에 같은 `name`과 `[(ngModel)]`을 지정합니다. `value`만 항목마다 다르게 설정합니다.
 
-[실습에서 확인하기 — 로그인 상태와 오류 처리](/guide/login)
+[실습에서 확인하기 — 인증 수단 변경과 확인 결과 초기화](/guide/login)
 
 ## API
 

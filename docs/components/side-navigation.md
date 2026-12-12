@@ -4,17 +4,19 @@
 
 ## 기본
 
-`<nav>`에 `krdsSideNavigation`을 붙이고, 메뉴 제목은 `heading`으로, 메뉴 이름은 `aria-label`로 줍니다. 메뉴 항목 배열은 `[(items)]`로 주고받습니다. 2Depth의 `subItems`는 펼침 목록으로, 3Depth의 `subItems`는 4Depth 팝업으로 렌더링됩니다. 펼침 상태는 각 항목의 `expanded`로, 처음 값을 주면 그대로 펼쳐지고 사용자가 펼치고 접으면 바뀐 배열이 `items`로 돌아옵니다. 2Depth를 접으면 그 안의 팝업도 닫힙니다.
+`<nav>`에 `krdsSideNavigation`을 붙이고, 메뉴 제목은 `heading`으로, 메뉴 이름은 `aria-label`로 줍니다. 메뉴 항목 배열은 `[(items)]`로 주고받습니다.
 
-4Depth 팝업을 열면 팝업 제목으로 초점이 옮겨 가고, 제목을 눌러 닫으면 팝업을 연 버튼으로 초점이 돌아옵니다. Tab으로 팝업을 벗어나거나 팝업 밖을 누르면 팝업이 닫히고, 초점은 옮겨 간 곳에 그대로 둡니다.
+예제에서 2단계 ‘온라인 신청’을 펼치면 하위 목록이 나타납니다. 그 안의 3단계 ‘온라인 신청 안내’를 누르면 `subItems`에 담긴 로그인, 신청서, 조회 링크가 팝업으로 열립니다. `expanded`로 처음에 열어 둘 항목을 지정합니다. 펼치거나 접으면 `items`에 새 상태가 반영되고, 상위 메뉴를 접으면 팝업도 닫힙니다.
+
+4단계 팝업을 열면 팝업 제목으로 초점이 옮겨 가고, 제목을 눌러 닫으면 팝업을 연 버튼으로 초점이 돌아옵니다. Tab으로 팝업을 벗어나거나 팝업 밖을 누르면 팝업이 닫히고, 초점은 옮겨 간 곳에 그대로 둡니다.
 
 <div class="demo vp-raw"><AngularDemo name="side-navigation/Basic" /></div>
 
 <<< ./demos/side-navigation/Basic.ts
 
-## 2Depth 링크
+## 하위 메뉴가 없는 링크 {#_2depth-링크}
 
-`subItems`가 없는 2Depth 항목은 링크로 렌더링됩니다. 링크를 누르면 `(itemClick)`으로 항목과 클릭 이벤트를 보내므로, 라우터로 이동하거나 다른 동작을 하려면 `event.preventDefault()`로 기본 이동을 막습니다. 3Depth·4Depth 링크도 같습니다.
+`subItems`가 없는 2단계 항목은 링크로 렌더링됩니다. 링크를 누르면 `(itemClick)`으로 항목과 클릭 이벤트를 보내므로, 라우터로 이동하거나 다른 동작을 하려면 `event.preventDefault()`로 기본 이동을 막습니다. 3단계·4단계 링크도 같습니다.
 
 <div class="demo vp-raw"><AngularDemo name="side-navigation/TwoDepthLink" /></div>
 

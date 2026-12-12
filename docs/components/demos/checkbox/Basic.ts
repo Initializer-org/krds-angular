@@ -15,13 +15,13 @@ import { KrdsCheckArea, KrdsCheckbox, KrdsControl } from '@krds.ui/angular'
       </div>
 
       <div krdsCheckArea column>
-        <krds-checkbox description="부가적인 설명이 들어갑니다.">
+        <krds-checkbox description="처리 결과를 휴대전화로 받습니다.">
           <input type="checkbox" krdsControl [(ngModel)]="description1" />
-          체크박스
+          문자 알림
         </krds-checkbox>
-        <krds-checkbox description="부가적인 설명이 들어갑니다.">
+        <krds-checkbox description="신청 내역을 등록한 이메일로 받습니다.">
           <input type="checkbox" krdsControl [(ngModel)]="description2" />
-          체크박스
+          이메일 알림
         </krds-checkbox>
       </div>
     </div>

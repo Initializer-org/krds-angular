@@ -14,6 +14,7 @@
     "docs:preview": "vitepress preview docs",
     "docs:check": "ngc -p docs/tsconfig.json --noEmit",
     "docs:test": "node scripts/check-docs.mjs",
+    "docs:mobile": "node scripts/check-docs-mobile.mjs",
     "docs:seo": "node scripts/check-docs-seo.mjs"
   },
   "engines": {

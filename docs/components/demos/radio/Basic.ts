@@ -22,13 +22,13 @@ import { KrdsCheckArea, KrdsControl, KrdsRadio } from '@krds.ui/angular'
 
       <fieldset krdsCheckArea column>
         <legend>부가 설명이 있는 라디오 버튼</legend>
-        <krds-radio description="부가적인 설명이 들어갑니다.">
+        <krds-radio description="발급이 끝나면 신청 내역에서 출력합니다.">
           <input type="radio" krdsControl name="radio-basic-description" value="option1" [(ngModel)]="withDescription" />
-          라디오버튼
+          온라인 발급
         </krds-radio>
-        <krds-radio description="부가적인 설명이 들어갑니다.">
+        <krds-radio description="신분증을 지참하고 예약한 창구를 방문합니다.">
           <input type="radio" krdsControl name="radio-basic-description" value="option2" [(ngModel)]="withDescription" />
-          라디오버튼
+          방문 수령
         </krds-radio>
       </fieldset>
     </div>

@@ -136,7 +136,8 @@ export async function componentApis(files: string[], plain = false): Promise<Rec
           api.outputs.push({ name, type, description: description(member) })
           continue
         }
-        const initial = required ? undefined : call.arguments[0]?.getText()
+        const initializer = required ? undefined : call.arguments[0]
+        const initial = initializer && ts.isTemplateExpression(initializer) ? '자동 생성' : initializer?.getText()
         api.inputs.push({
           name,
           type,

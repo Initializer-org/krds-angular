@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.3](https://github.com/Initializer-org/krds-angular/compare/v0.1.2...v0.1.3) (2026-12-12)
+
+
+### Chores
+
+* **deps:** Angular 22.3과 개발 도구 업데이트 통합 ([#55](https://github.com/Initializer-org/krds-angular/issues/55)) ([135bc96](https://github.com/Initializer-org/krds-angular/commit/135bc96efb91001cdc3870ce713933743afd66cf))
+
+
+### Documentation
+
+* 컴포넌트별 구현 질문과 API 설명 보강 및 실습 가이드 추가 ([#49](https://github.com/Initializer-org/krds-angular/issues/49)) ([7af39cf](https://github.com/Initializer-org/krds-angular/commit/7af39cfa4f681da06ccf55512442644dea1b56ad))
+
 ## [0.1.2](https://github.com/Initializer-org/krds-angular/compare/v0.1.1...v0.1.2) (2026-11-16)
 
 

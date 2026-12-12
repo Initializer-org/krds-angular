@@ -60,6 +60,12 @@ import { KrdsButton, KrdsFormGroup, KrdsInput } from '@krds.ui/angular'
 export class ApplyForm {}
 ```
 
+## ngModel로 입력값이 바뀌지 않을 때 무엇을 확인하나요? {#ng-model}
+
+현재 컴포넌트의 `imports`에 `FormsModule`을 추가하세요. 폼 안에서는 `name`을 지정하고 `[(ngModel)]`을 `krds-form-group` 내부의 실제 `input`에 연결합니다.
+
+[민원 신청서 예제](/guide/application#validate-form)에서 이름을 입력한 뒤 확인 버튼을 눌러 값이 반영되는지 검사할 수 있습니다. [폼 그룹](/components/form-group)은 레이블과 도움말을 연결합니다.
+
 ## 작성 방식
 
 - **기본 요소에 붙이는 디렉티브**: 버튼(`button[krdsButton]`), 링크(`a[krdsLink]`)처럼 기본 요소에 KRDS 클래스만 더하면 되는 것은 디렉티브입니다. `type`, `disabled`, `href` 같은 기본 속성과 동작이 그대로입니다.
@@ -90,6 +96,22 @@ KRDS 고대비 모드는 `<html>`의 `data-krds-mode="high-contrast"`로 켭니�
 패키지 선택, 폼 연동, 접근성 검증 범위는 [자주 묻는 질문](/guide/faq)에서 확인할 수 있습니다.
 
 [민원 신청서 만들기](/guide/application)에서 입력 검증과 본인확인 수단 선택을 실습하고, [AI로 개발하기](/guide/ai)에서 예제와 API가 포함된 문서를 확인하세요.
+
+## 설치 후 컴포넌트를 찾지 못하면 어떻게 하나요? {#troubleshooting}
+
+`npm ls @angular/core @angular/common @krds.ui/angular`로 Angular 20·21·22 중 같은 버전의 core와 common을 쓰는지 확인하세요. `NG8001`이 뜨면 해당 템플릿의 `imports`에 `KrdsFormGroup`을, `ngModel`을 찾지 못하면 `FormsModule`을 추가하세요.
+
+다른 환경에서 옮겨 왔다면 [프레임워크별 패키지와 문서 범위](/guide/faq#component-coverage)를 먼저 비교하세요.
+
+## 버튼에 스타일이 없거나 다른 CSS와 충돌하면 어떻게 하나요? {#style-conflicts}
+
+실제로 빌드하는 앱의 `angular.json`에서 전역 `styles`에 `@krds.ui/angular/style.css`를 한 번 추가하고 개발 서버를 다시 시작하세요. 버튼에 `krdsButton` 디렉티브를 적용하고 해당 컴포넌트가 `KrdsButton`을 가져오는지도 확인합니다.
+
+개발자 도구에서 [버튼](/components/button)을 선택해 적용된 여백과 색상 규칙을 확인하세요. 전역 초기화 규칙이 덮어쓰면 적용 범위를 좁히고, 필요한 화면 안에서만 디자인 토큰을 조정합니다.
+
+## 서버 렌더링과 브라우저의 첫 화면이 다르면 어떻게 하나요? {#ssr-check}
+
+Angular SSR에서 `window is not defined`가 발생하면 오류 위치가 앱 초기화 코드인지 확인하세요. DOM 크기 측정은 `afterNextRender`에서 실행하고 서버와 브라우저가 처음 그리는 마크업을 맞춥니다. 실제 배포 환경에서 첫 요청과 새로고침을 모두 검사하세요.
 
 ## 실습 예제
 

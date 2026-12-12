@@ -1,6 +1,6 @@
 ---
 title: 다단계 신청서 만들기
-description: 'KRDS Angular 실습 예제입니다. 이전 단계로 돌아가도 입력값을 유지하려면? 실행 가능한 코드로 확인하세요.'
+description: 'KRDS Angular 다단계 신청서에서 상위 컴포넌트의 signal로 입력값을 유지합니다. krdsStepIndicator의 current와 @if에 0부터 시작하는 단계 번호를 사용합니다.'
 ---
 
 # 다단계 신청서 만들기

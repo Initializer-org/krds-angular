@@ -7,15 +7,15 @@ description: 'KRDS Angular의 AI 개발 지침과 llms.txt, llms-full.txt를 이
 
 KRDS Angular의 [문서 목차](/llms.txt)에서 컴포넌트를 찾고 [전체 문서](/llms-full.txt)에서 예제 코드와 API를 확인하세요. 문서마다 원문 주소가 있어 생성된 코드의 근거를 비교할 수 있습니다.
 
-## 프로젝트에는 무엇을 추가하나요?
+## 프로젝트에는 무엇을 추가하나요? {#project-setup}
 
 <a href="/ai/guidelines.md" download>개발 지침</a>에서 필요한 규칙을 프로젝트의 `AGENTS.md` 등에 합치세요. Cursor에서는 <a href="/ai/krds-angular.mdc" download>규칙 파일</a>을 `.cursor/rules/`에 저장할 수 있습니다. 기존 지침과 겹치는 부분과 적용 범위를 먼저 확인하세요.
 
-## 답변의 근거는 어디에서 확인하나요?
+## 답변의 근거는 어디에서 확인하나요? {#verify-sources}
 
 목차와 전체 문서에서 컴포넌트 이름 옆의 링크를 따라가면 해당 질문과 답변을 바로 볼 수 있습니다. 예를 들어 파일 업로드의 [사용 질문](/components/file-upload#usage-tip)에서 첨부 완료 기준을, [구현 답변](/components/file-upload#implementation)에서 파일 상태를 다루는 방법을 확인하세요. 지원하는 속성과 이벤트는 [API](/components/file-upload?tab=api)에서 확인할 수 있습니다.
 
-## 예제 코드를 요청하려면 어떻게 하나요?
+## 예제 코드를 요청하려면 어떻게 하나요? {#prompt-example}
 
 다음처럼 패키지와 확인할 원문을 지정하세요.
 

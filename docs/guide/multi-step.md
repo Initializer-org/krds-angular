@@ -5,9 +5,9 @@ description: 'KRDS Angular 실습 예제입니다. 이전 단계로 돌아가도
 
 # 다단계 신청서 만들기
 
-입력란을 `@if`로 전환해도 상위 컴포넌트의 `signal`에 값이 남습니다. `krdsStepIndicator`의 `[current]`에는 0부터 시작하는 단계 번호를 전달합니다.
+## 이전 단계로 돌아가도 입력값을 유지하려면? {#preserve-input}
 
-## 이전 단계로 돌아가도 입력값을 유지하려면?
+입력란을 `@if`로 전환해도 상위 컴포넌트의 `signal`에 값이 남습니다. `krdsStepIndicator`의 `[current]`에는 0부터 시작하는 단계 번호를 전달합니다.
 
 [민원 신청서](/guide/application)의 입력 검증을 단계별 화면으로 확장합니다. 실제 신청이나 전송은 이루어지지 않습니다.
 
@@ -22,6 +22,6 @@ description: 'KRDS Angular 실습 예제입니다. 이전 단계로 돌아가도
 
 <<< ../components/demos/MultiStep.ts
 
-## 서버 저장에 실패해도 완료 단계를 보여 주나요?
+## 서버 저장에 실패해도 완료 단계를 보여 주나요? {#save-failure}
 
 실제 신청에서는 서버가 접수를 확인한 뒤에만 [단계 표시기](/components/step-indicator)를 완료로 바꿉니다. 실패하면 확인 단계에 머물고 [입력 내용](/components/input)을 유지하세요. [데이터 조회 예제](/guide/data-lookup)처럼 대기와 오류를 구분하면 재시도할 수 있습니다.

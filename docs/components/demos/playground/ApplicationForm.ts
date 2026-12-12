@@ -58,7 +58,7 @@ const initial = () => ({ name: '', phone: '', type: '', date: '', content: '', r
           </select>
         </krds-form-group>
         <krds-form-group label="희망 처리일"
-          ><krds-date-input><input krdsInput name="date" placeholder="YYYY.MM.DD" [(ngModel)]="form.date" /></krds-date-input
+          ><krds-date-input><input krdsInput size="medium" name="date" placeholder="YYYY.MM.DD" [(ngModel)]="form.date" /></krds-date-input
         ></krds-form-group>
         <krds-form-group label="신청 내용"
           ><krds-textarea [count]="form.content.length" [max]="500">
@@ -102,7 +102,7 @@ const initial = () => ({ name: '', phone: '', type: '', date: '', content: '', r
         <krds-toggle-switch
           ><input krdsControl type="checkbox" name="notify" [(ngModel)]="form.notify" />처리 결과 알림 받기</krds-toggle-switch
         >
-        <div>
+        <div class="form-group">
           <krds-checkbox
             ><input
               krdsControl
@@ -116,7 +116,7 @@ const initial = () => ({ name: '', phone: '', type: '', date: '', content: '', r
             />개인정보 수집·이용 동의 (필수)</krds-checkbox
           >
           @if (agreeError) {
-            <p id="pg-agree-error" class="pg-error">{{ agreeError }}</p>
+            <p id="pg-agree-error" class="form-hint-invalid">{{ agreeError }}</p>
           }
         </div>
         <div class="pg-row">
@@ -129,7 +129,7 @@ const initial = () => ({ name: '', phone: '', type: '', date: '', content: '', r
           {{ form.name }}님의 입력을 확인했습니다. 첨부 파일은 {{ files().length }}개입니다. 실제 신청이나 정보 전송은 이루어지지
           않았습니다.
         </p>
-        <div krdsModalFooter><button krdsButton type="button" (click)="open.set(false)">닫기</button></div></krds-modal
+        <div krdsModalFooter><button krdsButton type="button" size="medium" (click)="open.set(false)">닫기</button></div></krds-modal
       >
     </div>
   `

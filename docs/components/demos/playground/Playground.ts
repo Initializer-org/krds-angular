@@ -135,6 +135,7 @@ interface RecordRow {
                   <ng-template krdsCell="status" [krdsCellOf]="records" let-row>
                     <span
                       krdsBadge
+                      size="medium"
                       type="bg-light"
                       [color]="row.status === '완료' ? 'success' : row.status === '접수' ? 'gray' : 'information'"
                       >{{ row.status }}</span
@@ -164,14 +165,30 @@ interface RecordRow {
           </div>
           <div class="f-link">
             <div class="link-go">
-              <a href="https://github.com/Initializer-org/krds-angular" class="krds-btn medium text">GitHub</a
-              ><a [href]="npmUrl" class="krds-btn medium text">npm 패키지</a>
+              <a
+                href="https://github.com/Initializer-org/krds-angular"
+                class="krds-btn medium text"
+                target="_blank"
+                rel="noopener"
+                title="새 창 열림"
+              >
+                GitHub <i class="svg-icon ico-angle right" aria-hidden="true"></i>
+              </a>
+              <a [href]="npmUrl" class="krds-btn medium text" target="_blank" rel="noopener" title="새 창 열림">
+                npm 패키지 <i class="svg-icon ico-angle right" aria-hidden="true"></i>
+              </a>
             </div>
           </div>
         </div>
         <div krdsFooterBottom>
           <div class="f-btm-text">
-            <div class="f-menu"><a href="/">KRDS Angular 문서</a><a href="/guide/getting-started">시작하기</a></div>
+            <div class="f-menu">
+              <a href="/">KRDS Angular 문서</a>
+              <a href="/guide/getting-started">시작하기</a>
+              <a href="https://github.com/Initializer-org/krds-angular/blob/main/projects/krds-angular/CHANGELOG.md">변경 기록</a>
+              <a href="https://github.com/Initializer-org/krds-angular/blob/main/LICENSE">라이선스</a>
+              <a href="https://www.krds.go.kr/html/site/index.html">KRDS 공식 누리집</a>
+            </div>
             <p class="f-copy">© 2026 Initializer Team.</p>
           </div>
           <div krdsIdentifier>이 누리집은 KRDS Angular 예시 누리집입니다.</div>
@@ -257,7 +274,7 @@ export default class Playground {
   }
 
   backToContent() {
-    document.getElementById('container')?.focus()
+    document.getElementById('container')?.focus({ preventScroll: true })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 }

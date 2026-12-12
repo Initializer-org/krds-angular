@@ -1,4 +1,4 @@
-import { Component, ElementRef, afterNextRender, signal, viewChild } from '@angular/core'
+import { Component, ElementRef, afterNextRender, afterRenderEffect, signal, viewChild } from '@angular/core'
 import { KrdsAccordion, KrdsAccordionItem, KrdsButton, KrdsCoachMark, KrdsContextualHelp, KrdsPanel, KrdsTooltip } from '@krds.ui/angular'
 
 @Component({
@@ -51,7 +51,7 @@ import { KrdsAccordion, KrdsAccordionItem, KrdsButton, KrdsCoachMark, KrdsContex
         {{ step() === null ? '따라하기 시작' : '따라하기 닫기' }}
       </button>
       @if (step(); as current) {
-        <div class="pg-coach" aria-live="polite">
+        <div #guide class="pg-coach" aria-live="polite">
           <h4 class="sr-only">신청서 작성 순서</h4>
           @for (item of steps; track item.id) {
             <krds-coach-mark [steps]="steps" [step]="item.id" [(current)]="step" (closed)="end()" />
@@ -87,10 +87,14 @@ export default class Assistance {
       description: '동의 항목을 체크하고 예시 신청하기를 누르세요. 아래 버튼을 누르면 신청서로 이동합니다.'
     }
   ]
+  private readonly guide = viewChild<ElementRef<HTMLElement>>('guide')
   private readonly start = viewChild.required<ElementRef<HTMLButtonElement>>('start')
   private readonly panel = viewChild.required('panel', { read: ElementRef<HTMLElement> })
 
   constructor() {
+    afterRenderEffect(() => {
+      if (this.step() === 1) this.guide()?.nativeElement.querySelector<HTMLElement>('.coach-tit')?.focus()
+    })
     afterNextRender(() => {
       const host: HTMLElement = this.panel().nativeElement
       const trigger = host.querySelector('button')!

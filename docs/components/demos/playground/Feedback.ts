@@ -30,7 +30,9 @@ const conditions = ['서울특별시', '복지', '청년']
       </div>
       <div class="pg-row" role="status">
         <p>현재 단계: {{ step() + 1 }} / {{ steps.length }}</p>
-        <span krdsBadge type="bg-light" [color]="step() === steps.length - 1 ? 'success' : 'information'">{{ steps[step()] }}</span>
+        <span krdsBadge size="medium" type="bg-light" [color]="step() === steps.length - 1 ? 'success' : 'information'">{{
+          steps[step()]
+        }}</span>
       </div>
     </div>
     <div class="pg-section">

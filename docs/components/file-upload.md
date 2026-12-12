@@ -64,7 +64,15 @@
 
 ## Angular에서 새로 선택한 파일만 전송하려면? {#implementation}
 
-`(fileAdded)="upload($event)"`에서 받은 `KrdsFileInfo`의 `file`을 `FormData`에 담아 보냅니다. 응답이 오면 `[(files)]`에 연결한 시그널에서 해당 ID의 상태만 갱신합니다.
+`(fileAdded)="upload($event, fail.checked)"`에서 받은 `KrdsFileInfo`의 `file`을 `FormData`에 담아 보냅니다. 응답이 오면 `[(files)]`에 연결한 시그널에서 해당 ID의 상태만 갱신합니다.
+
+### 모의 전송과 파일별 오류 처리
+
+연습용 파일을 선택한 뒤 완료 건수를 확인하세요. ‘모의 전송 실패 재현’을 켜고 다른 파일을 추가하면 새 파일에만 오류가 표시됩니다. 실패한 파일을 삭제하고 체크를 해제한 뒤 다시 선택하세요.
+
+<div class="demo vp-raw"><AngularDemo name="file-upload/Transfer" /></div>
+
+<<< ./demos/file-upload/Transfer.ts
 
 ## API
 

@@ -52,6 +52,10 @@
 
 두 값이 유효한 날짜인지 먼저 확인한 뒤 순서를 비교하세요. 역순이면 입력한 값을 남겨 두고 [입력 필드](/components/input) 아래에 ‘종료일을 시작일 이후로 선택하세요’라고 안내합니다.
 
+## Angular 폼에서 달력으로 고른 날짜를 어디서 읽나요? {#implementation}
+
+`krds-date-input` 내부의 `input krdsInput`에 `[(ngModel)]`을 연결합니다. 직접 입력과 달력 선택 모두 이 입력란의 값으로 검사하세요.
+
 ## API
 
 ## KrdsDateInput

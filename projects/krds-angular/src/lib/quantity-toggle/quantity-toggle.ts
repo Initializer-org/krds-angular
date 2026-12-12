@@ -69,10 +69,13 @@ export class KrdsQuantityToggle {
   readonly label = input.required<string>()
   /** 레이블을 화면에서 숨김 (화면낭독기는 읽음) */
   readonly hideLabel = input(false, { transform: booleanAttribute })
+  /** 선택할 수 있는 최소 수량 */
   readonly min = input(0, { transform: numberAttribute })
+  /** 선택할 수 있는 최대 수량 */
   readonly max = input(10, { transform: numberAttribute })
   /** 세로형 (+ 버튼이 위) */
   readonly vertical = input(false, { transform: booleanAttribute })
+  /** 수량 변경을 비활성화할지 여부 */
   readonly disabled = input(false, { transform: booleanAttribute })
   /** 수량 값 요소의 id */
   readonly id = input<string>()

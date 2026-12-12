@@ -76,6 +76,7 @@ export class KrdsInPageNavigation {
   readonly autoActive = input(true, { transform: booleanAttribute })
   /** 스크롤할 때 비켜 갈 고정 헤더 요소들 */
   readonly headerTopSelector = input('#krds-masthead')
+  /** 고정 헤더의 높이를 계산할 때 참조하는 내부 요소의 CSS 선택자 */
   readonly headerInnerSelector = input('#krds-header .header-in')
 
   /** 항목을 눌렀을 때 */

@@ -35,6 +35,10 @@
 
 글자 크기나 밝기처럼 결과를 보며 조절할 때 유용합니다. 정확한 금액을 지정해야 한다면 [입력 필드](/components/input)를 함께 두고 양쪽 값을 동기화하세요.
 
+## Angular에서 드래그 중 반복 저장을 피하려면? {#implementation}
+
+화면 미리보기는 `[(value)]`로 갱신하고 저장 요청은 조작이 끝날 때 발생하는 `(valueCommit)`에 연결합니다.
+
 ## API
 
 ## KrdsRangeSlider

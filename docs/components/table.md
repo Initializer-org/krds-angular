@@ -56,6 +56,12 @@
 
 조회가 끝나면 결과가 없다는 문구와 검색 조건 변경 방법을 표시합니다. 결과가 없을 때는 이동할 곳이 없는 [페이지네이션](/components/pagination)도 숨깁니다.
 
+## Angular에서 특정 열의 내용을 템플릿으로 바꾸려면? {#implementation}
+
+열 이름이 `status`라면 `<ng-template krdsCell="status" let-value="value">`에 셀 내용을 넣습니다. 머리글은 같은 이름의 `krdsHeader`로 바꿀 수 있습니다.
+
+[실습에서 확인하기 — 데이터 조회와 재시도](/guide/data-lookup)
+
 ## API
 
 ## KrdsTable

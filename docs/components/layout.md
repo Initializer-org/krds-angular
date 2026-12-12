@@ -22,6 +22,10 @@
 
 고정 [헤더](/components/header)의 높이와 본문 시작 위치를 함께 확인하세요. 본문 제목으로 이동할 때는 `scroll-margin-top`에 필요한 여백을 지정합니다.
 
+## Angular에서 스크롤 방향 클래스가 필요 없으면 어떻게 하나요? {#implementation}
+
+최상위 `krdsLayout` 요소에 `[scrollDetection]="false"`를 지정합니다. 내부 컨테이너만 스크롤하는 화면에서도 이 설정을 사용할 수 있습니다.
+
 ## API
 
 ## KrdsLayout

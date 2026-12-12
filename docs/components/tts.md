@@ -44,6 +44,10 @@
 
 읽어 주기는 지정한 문장만 재생합니다. 아이콘의 이름이나 조작 안내는 [숨긴 콘텐츠](/components/sr-only) 등으로 별도 제공해 키보드와 화면 낭독기로도 확인할 수 있게 합니다.
 
+## Angular에서 읽기 버튼이 폼을 제출하지 않게 하려면? {#implementation}
+
+`<button type="button" krdsTts [text]="notice()">`로 작성합니다. 입력 변경에 따라 읽을 문장을 시그널로 갱신하세요.
+
 ## API
 
 ## KrdsTts

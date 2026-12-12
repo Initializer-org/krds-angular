@@ -16,6 +16,10 @@
 
 마지막에는 현재 페이지 이름을 두고 상위 경로만 이동할 수 있게 합니다. 같은 페이지의 소제목으로 이동하려면 [본문 내 탐색](/components/in-page-navigation)을 사용합니다.
 
+## Angular 라우트가 바뀌면 경로를 어떻게 갱신하나요? {#implementation}
+
+경로가 바뀔 때 새 `items` 배열을 만들어 `[items]`로 전달합니다. 마지막에는 현재 화면의 제목을 넣고 상위 항목에만 이동 주소를 지정합니다.
+
 ## API
 
 ## KrdsBreadcrumb

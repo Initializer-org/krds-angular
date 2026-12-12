@@ -13,7 +13,7 @@ import { KrdsButton, KrdsDisclosure, KrdsExternalLink, KrdsPanel, KrdsTabPanel, 
             <div class="conts-area help-conts">
               <div class="conts-wrap">
                 <h4 class="help-title">
-                  전자문서지갑
+                  신청서 작성 도움말
                   <span class="krds-btn medium icon">
                     <span class="sr-only">도움말</span>
                     <i class="svg-icon ico-help" aria-hidden="true"></i>
@@ -21,20 +21,19 @@ import { KrdsButton, KrdsDisclosure, KrdsExternalLink, KrdsPanel, KrdsTabPanel, 
                 </h4>
                 <div class="conts-desc">
                   <p>
-                    전자문서지갑에서는 전자증명서 출력기능을 제공하지 않으며, 스마트폰 화면을 캡쳐하여 사용할 수 없습니다. 다만, 발급받은
-                    전자증명서를 열람용으로 다운로드할 수는 있습니다.
+                    신청서 작성 예제로 기본 입력 방법을 확인하고, 다단계 예제에서 입력 내용을 다시 확인하고 수정하는 방법을 익혀 보세요.
                   </p>
                 </div>
                 <ul class="link-list">
                   <li>
-                    <a href="#" krdsExternal class="krds-btn xsmall link basic">
-                      안드로이드 애플리케이션 다운로드
+                    <a href="/guide/application" krdsExternal class="krds-btn xsmall link basic">
+                      신청서 작성 예제
                       <i class="svg-icon ico-go" aria-hidden="true"></i>
                     </a>
                   </li>
                   <li>
-                    <a href="#" krdsExternal class="krds-btn xsmall link basic">
-                      iOS애플리케이션 다운로드
+                    <a href="/guide/multi-step" krdsExternal class="krds-btn xsmall link basic">
+                      다단계 작성 예제
                       <i class="svg-icon ico-go" aria-hidden="true"></i>
                     </a>
                   </li>
@@ -46,20 +45,20 @@ import { KrdsButton, KrdsDisclosure, KrdsExternalLink, KrdsPanel, KrdsTabPanel, 
                 <h4 class="help-title">관련서비스/민원</h4>
                 <ul class="link-list">
                   <li>
-                    <a href="#" class="krds-btn xsmall link basic">
-                      영문 주민등록표등본
+                    <a href="/guide/login" class="krds-btn xsmall link basic">
+                      로그인 실습
                       <i class="svg-icon ico-angle right" aria-hidden="true"></i>
                     </a>
                   </li>
                   <li>
-                    <a href="#" class="krds-btn xsmall link basic">
-                      영문 주민등록표초본
+                    <a href="/guide/data-lookup" class="krds-btn xsmall link basic">
+                      민원 조회 실습
                       <i class="svg-icon ico-angle right" aria-hidden="true"></i>
                     </a>
                   </li>
                   <li>
-                    <a href="#" class="krds-btn xsmall link basic">
-                      주민등록표등본
+                    <a href="/guide/application" class="krds-btn xsmall link basic">
+                      민원 신청서
                       <i class="svg-icon ico-angle right" aria-hidden="true"></i>
                     </a>
                   </li>
@@ -69,13 +68,13 @@ import { KrdsButton, KrdsDisclosure, KrdsExternalLink, KrdsPanel, KrdsTabPanel, 
                 <h4 class="help-title">기타 문의/도움말</h4>
                 <ul class="link-list">
                   <li>
-                    <a href="#" class="krds-btn xsmall link basic">
-                      <i class="svg-icon ico-call" aria-hidden="true"></i>
-                      민원신청 관련 문의 전화 번호 찾기
+                    <a href="/guide/getting-started" class="krds-btn xsmall link basic">
+                      <i class="svg-icon ico-angle right" aria-hidden="true"></i>
+                      설치 방법 확인하기
                     </a>
                   </li>
                   <li>
-                    <a href="#" class="krds-btn xsmall link basic">
+                    <a href="/guide/faq" class="krds-btn xsmall link basic">
                       <i class="svg-icon ico-faq" aria-hidden="true"></i>
                       자주 묻는 질문 확인하기
                     </a>
@@ -90,7 +89,7 @@ import { KrdsButton, KrdsDisclosure, KrdsExternalLink, KrdsPanel, KrdsTabPanel, 
           <div class="help-conts-area-inner">
             <div class="conts-area">
               <h4 class="help-title">
-                <a href="#" title="이전으로 돌아가기">이사 전 살던 곳 정보 입력하기</a>
+                <a href="/guide/application">신청인 정보 입력하기</a>
               </h4>
               <ul class="coach-help-process">
                 <li>

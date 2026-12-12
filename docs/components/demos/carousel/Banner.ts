@@ -5,7 +5,7 @@ import { KrdsCarousel, KrdsSlide } from '@krds.ui/angular'
   selector: 'demo-carousel-banner',
   imports: [KrdsCarousel, KrdsSlide],
   template: `
-    <krds-carousel variant="banner" label="배너형 캐러셀 예제" moreHref="#">
+    <krds-carousel variant="banner" label="배너형 캐러셀 예제" moreHref="/components/">
       @for (index of slides; track index) {
         <li krdsSlide>
           <div class="in">

@@ -30,6 +30,12 @@
 
 각 신청의 상세 설명과 작업 버튼을 함께 보여 줄 때는 카드를 사용합니다. 날짜나 금액을 항목끼리 비교하는 것이 중요하다면 [표](/components/table)가 적합합니다.
 
+## Angular에서 카드 목록 갱신 시 같은 요소를 재사용하려면? {#implementation}
+
+`krdsStructuredList` 안에서 `@for (item of items; track item.id)`로 반복합니다. 각 `li`에 `krdsStructuredItem`을 붙이세요.
+
+[실습에서 확인하기 — 데이터 조회와 재시도](/guide/data-lookup)
+
 ## API
 
 ## KrdsStructuredList

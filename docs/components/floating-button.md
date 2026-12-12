@@ -29,6 +29,10 @@
 
 버튼 높이와 여백만큼 본문 하단 공간을 확보하고 작은 화면과 확대 상태에서 확인합니다. 특정 입력란에만 필요한 동작은 옆에 일반 [버튼](/components/button)을 둡니다.
 
+## Angular에서 확장 메뉴의 선택 항목을 받으려면? {#implementation}
+
+`[items]`에 작업 목록을 전달하고 `(itemSelect)`에서 `$event.item`을 읽습니다. 앱에서 경로를 직접 처리할 때는 기본 이동과 중복되지 않게 합니다.
+
 ## API
 
 ## KrdsFloatingButton

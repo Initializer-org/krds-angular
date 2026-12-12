@@ -32,6 +32,10 @@
 
 현재 경로에 해당하는 항목만 선택 상태로 표시하고 상위 그룹은 펼쳐 둡니다. 사이트 전체에서의 위치는 [브레드크럼](/components/breadcrumb)으로 보여 주세요.
 
+## Angular에서 하위 메뉴를 갱신하려면? {#implementation}
+
+`[(items)]`와 연결한 시그널에서 대상 항목의 `subItems`를 바꾼 새 배열을 반환합니다. 나머지 항목의 펼침 상태는 유지하세요.
+
 ## API
 
 ## KrdsSideNavigation

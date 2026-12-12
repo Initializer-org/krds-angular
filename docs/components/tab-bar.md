@@ -27,6 +27,10 @@
 
 서비스의 주요 화면 사이를 오갈 때는 하단 메뉴를 유지합니다. 현재 화면 안에서 일부 내용만 교체할 때는 [탭](/components/tabs)을 사용합니다.
 
+## Angular에서 하단 메뉴 선택을 처리하려면? {#implementation}
+
+`nav krdsTabBar`의 `(itemClick)`에서 이벤트를 받고 해당 화면으로 전환합니다. 이동 후에는 `[items]`도 현재 경로에 맞춰 갱신합니다.
+
 ## API
 
 ## KrdsTabBar

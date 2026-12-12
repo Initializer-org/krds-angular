@@ -18,6 +18,10 @@ KRDS 스타일은 텍스트 영역의 크기 조절을 막아 둡니다(`resize:
 
 작성한 내용은 유지하고 허용 길이와 초과한 글자 수를 알려 주세요. 이름처럼 한 줄이면 충분한 항목은 [입력 필드](/components/input)를 사용합니다.
 
+## Angular에서 여러 줄 입력을 반응형 폼에 연결하려면? {#implementation}
+
+`ReactiveFormsModule`을 가져오고 `<textarea krdsInput formControlName="reason">`을 폼 그룹 안에 둡니다. 컨트롤의 길이 검증 오류를 도움말에 연결하세요.
+
 ## API
 
 ## KrdsTextarea

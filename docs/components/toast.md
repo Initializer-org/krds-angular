@@ -22,6 +22,10 @@
 
 저장 완료처럼 다시 읽지 않아도 되는 결과에만 사용합니다. 수정이 필요한 오류는 [폼 그룹](/components/form-group)의 해당 입력란 가까이에 남겨 두세요.
 
+## Angular에서 서비스 호출 결과를 토스트로 알리려면? {#implementation}
+
+`inject(KrdsToastService)`로 서비스를 받아 성공 처리 함수에서 `show`를 호출하세요. 루트 템플릿에 `krds-toast`가 있어야 표시됩니다.
+
 ## API
 
 ## KrdsToast

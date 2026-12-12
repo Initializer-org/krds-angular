@@ -1,5 +1,5 @@
 ---
-title: KRDS Angular AI 도구용 문서와 개발 지침
+title: AI 도구용 문서와 개발 지침
 description: 'KRDS Angular의 AI 개발 지침과 llms.txt, llms-full.txt를 이용해 컴포넌트 예제와 API, 원문 주소를 확인하는 방법입니다.'
 ---
 

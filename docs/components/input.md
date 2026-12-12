@@ -50,6 +50,12 @@
 
 [민원 신청서에서 본인확인 수단 선택과 입력 검증 연결하기](/guide/application)
 
+## Angular에서 반응형 폼을 연결하려면? {#implementation}
+
+`ReactiveFormsModule`을 가져와 `<input krdsInput [formControl]="name">`에 `FormControl`을 연결합니다. 같은 입력에 `ngModel`을 함께 적용하지 마세요.
+
+[실습에서 확인하기 — 로그인 상태와 오류 처리](/guide/login)
+
 ## API
 
 ## KrdsInput

@@ -14,6 +14,10 @@
 
 접수 기한과 필수 서류는 항상 표시하고 예외 사례만 접어 두세요. 여러 질문을 한 목록으로 묶으려면 [아코디언](/components/accordion)을 사용합니다.
 
+## Angular에서 초기 화면에 상세 조건을 노출하려면? {#implementation}
+
+`signal(true)`로 시작한 값을 `[(expanded)]`에 연결합니다. 이후 사용자가 접으면 같은 시그널에 변경 상태가 반영됩니다.
+
 ## API
 
 ## KrdsDisclosure

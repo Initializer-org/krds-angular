@@ -53,6 +53,7 @@ export interface KrdsTableRowClick<T = object> {
  */
 @Directive({ selector: 'ng-template[krdsCell]' })
 export class KrdsTableCell<T extends object = object> {
+  /** 셀 템플릿을 적용할 열의 name 값 */
   readonly name = input.required<string>({ alias: 'krdsCell' })
   /** 행 목록 (템플릿의 row 타입을 정하는 데만 씀) */
   readonly rows = input<readonly T[]>(undefined, { alias: 'krdsCellOf' })
@@ -71,6 +72,7 @@ export interface KrdsTableHeaderContext {
 /** 열 이름별 머리글 템플릿 (`<ng-template krdsHeader="status" let-column>`) */
 @Directive({ selector: 'ng-template[krdsHeader]' })
 export class KrdsTableHeader {
+  /** 머리글 템플릿을 적용할 열의 name 값 */
   readonly name = input.required<string>({ alias: 'krdsHeader' })
   readonly template = inject<TemplateRef<KrdsTableHeaderContext>>(TemplateRef)
 

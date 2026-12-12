@@ -16,6 +16,10 @@
 
 ‘사용법 다시 보기’ 버튼에서 첫 단계로 돌아가도록 연결하세요. 입력 중 자주 확인하는 조건은 해당 필드 옆 [도움말](/components/contextual-help)에도 제공합니다.
 
+## Angular에서 안내를 닫은 뒤 다른 단계가 뜨지 않게 하려면? {#implementation}
+
+모든 항목의 `[(current)]`를 같은 시그널에 연결하고 `(closed)="current.set(null)"`로 현재 단계를 비웁니다.
+
 ## API
 
 ## KrdsCoachMark

@@ -39,6 +39,10 @@
 
 정보를 추가하지 않는 장식 이미지에는 빈 `alt=""`를 지정합니다. 이미지가 [링크](/components/link)의 유일한 내용이라면 이동할 목적지를 설명합니다.
 
+## Angular에서 첫 화면의 대표 이미지를 바로 불러오려면? {#implementation}
+
+`<img krdsImage loading="eager">`에 이미지 주소와 대체 텍스트를 지정합니다. 화면 아래의 이미지에는 기본 지연 로딩을 유지하세요.
+
 ## API
 
 ## KrdsImage

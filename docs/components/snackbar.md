@@ -23,6 +23,10 @@
 
 삭제한 항목을 복원할 수 있는 동안 ‘실행 취소’ 동작을 제공합니다. 조치가 필요 없는 짧은 완료 안내에는 [토스트](/components/toast)를 사용합니다.
 
+## Angular에서 여러 화면이 하나의 스낵바를 공유하려면? {#implementation}
+
+루트에 `krds-snackbar`를 한 번 배치합니다. 각 화면에서 `inject(KrdsSnackbarService)`로 서비스를 받아 `show`에 안내와 `onAction`을 전달합니다.
+
 ## API
 
 ## KrdsSnackbar

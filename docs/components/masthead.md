@@ -14,6 +14,10 @@
 
 공식 배너는 정부 서비스임을 알리는 용도로 사용합니다. 실제 운영 주체는 [운영기관 식별자](/components/identifier)에 별도로 표시하고 예제 문구는 해당하는 서비스에만 적용하세요.
 
+## Angular에서 공식 배너의 ID를 직접 지정해야 하나요? {#implementation}
+
+`krdsMasthead`가 적용하는 `krds-masthead` 식별자를 사용합니다. 같은 ID를 가진 요소를 별도로 만들지 말고 공통 템플릿에 한 번만 배치하세요.
+
 ## API
 
 ## KrdsMasthead

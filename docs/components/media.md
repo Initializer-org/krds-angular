@@ -51,6 +51,10 @@
 
 말소리와 중요한 효과음을 자막으로 제공하고 영상에서만 보이는 절차는 [텍스트 목록](/components/text-list)으로도 정리하세요. 재생 전에는 영상 주제를 알 수 있도록 제목을 붙입니다.
 
+## Angular에서 자막 파일과 대본은 어디에 넣나요? {#implementation}
+
+`figure krdsMedia` 안의 동영상에 `track`으로 자막을 연결합니다. 재생기 다음에는 `krdsMediaTranscript`를 붙인 영역에 대본을 넣습니다.
+
 ## API
 
 ## KrdsMedia

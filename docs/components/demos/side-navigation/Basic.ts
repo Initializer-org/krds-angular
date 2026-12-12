@@ -9,13 +9,13 @@ const menu = (expanded: boolean): KrdsSideNavItem => ({
       text: '3Depth-menu',
       popupTitle: '3Depth-title',
       subItems: [
-        { text: '4Depth', href: '#' },
-        { text: '4Depth', href: '#' },
-        { text: '4Depth', href: '#' }
+        { text: '로그인', href: '/guide/login' },
+        { text: '신청서', href: '/guide/application' },
+        { text: '조회', href: '/guide/data-lookup' }
       ]
     },
-    { text: '3Depth-link', href: '#' },
-    { text: '3Depth-link', href: '#' }
+    { text: '단계 이동', href: '/guide/multi-step' },
+    { text: '질문 모음', href: '/guide/faq' }
   ]
 })
 

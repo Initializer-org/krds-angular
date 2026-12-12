@@ -32,6 +32,10 @@
 
 툴팁에는 짧은 설명만 두세요. 링크나 버튼을 눌러야 한다면 사용자가 안쪽으로 초점을 옮길 수 있는 [상황별 도움말](/components/contextual-help)을 사용합니다.
 
+## Angular에서 동적으로 설명을 바꾸려면? {#implementation}
+
+`krds-tooltip`의 `[content]`에 현재 선택에 맞는 문자열을 바인딩합니다. 버튼의 이름은 요소 안에 유지해 설명이 닫혀 있어도 읽히게 합니다.
+
 ## API
 
 ## KrdsTooltip

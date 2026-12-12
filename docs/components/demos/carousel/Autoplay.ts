@@ -5,7 +5,7 @@ import { KrdsCarousel, KrdsSlide } from '@krds.ui/angular'
   selector: 'demo-carousel-autoplay',
   imports: [KrdsCarousel, KrdsSlide],
   template: `
-    <krds-carousel variant="banner" label="자동 재생 캐러셀 예제" autoplay [autoplayDelay]="3000" moreHref="#">
+    <krds-carousel variant="banner" label="자동 재생 캐러셀 예제" autoplay [autoplayDelay]="3000" moreHref="/components/">
       @for (index of slides; track index) {
         <li krdsSlide>
           <div class="in">

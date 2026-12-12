@@ -16,6 +16,10 @@
 
 하단에 기관명, 주소, 실제 연락 가능한 전화번호를 함께 적습니다. 사이트 운영 주체를 짧게 강조하려면 [운영기관 식별자](/components/identifier)를 함께 사용하세요.
 
+## Angular에서 공통 푸터는 어디에 두나요? {#implementation}
+
+라우트마다 반복해서 넣지 않고 앱 셸의 `router-outlet` 다음에 `<footer krdsFooter>`를 둡니다. 경로별 연락처만 바인딩으로 바꾸세요.
+
 ## API
 
 ## KrdsFooter

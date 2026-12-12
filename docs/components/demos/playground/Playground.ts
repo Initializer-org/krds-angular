@@ -1,35 +1,32 @@
-import { Component, signal } from '@angular/core'
+import { Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal } from '@angular/core'
 import {
-  KrdsAccordion,
-  KrdsAccordionItem,
   KrdsBadge,
   KrdsBreadcrumb,
   KrdsButton,
+  KrdsDisclosure,
   KrdsFooter,
   KrdsFooterBottom,
   KrdsFooterContent,
-  KrdsHeader,
-  KrdsHeaderBranding,
-  KrdsHeaderUtility,
   KrdsIdentifier,
+  KrdsInPageNavigation,
   KrdsLayout,
-  KrdsMainMenu,
-  KrdsMasthead,
   KrdsPagination,
   KrdsSideNavigation,
   KrdsSkipLink,
-  KrdsStep,
-  KrdsStepIndicator,
+  KrdsStructuredItem,
+  KrdsStructuredList,
   KrdsTable,
+  KrdsTableCell,
   KrdsTabs,
   KrdsTabPanel,
-  KrdsTooltip,
-  type KrdsMainMenuItem,
-  type KrdsSideNavItem,
+  KrdsTextList,
   type KrdsTableColumn
 } from '@krds.ui/angular'
-import { componentGroups } from '../../../.vitepress/component-groups'
 import ApplicationForm from './ApplicationForm'
+import Assistance from './Assistance'
+import Feedback from './Feedback'
+import Introduction from './Introduction'
+import PlaygroundHeader, { npmUrl } from './PlaygroundHeader'
 
 const sections = [
   { id: 'pg-form', title: '입력·선택' },
@@ -44,151 +41,117 @@ interface RecordRow {
   status: string
 }
 
-/** Vue·React와 같은 공공서비스 흐름을 Angular 컴포넌트로 구성한다. */
 @Component({
   selector: 'demo-playground',
   imports: [
     ApplicationForm,
-    KrdsAccordion,
-    KrdsAccordionItem,
+    Assistance,
+    Feedback,
+    Introduction,
+    PlaygroundHeader,
     KrdsBadge,
     KrdsBreadcrumb,
     KrdsButton,
+    KrdsDisclosure,
     KrdsFooter,
     KrdsFooterBottom,
     KrdsFooterContent,
-    KrdsHeader,
-    KrdsHeaderBranding,
-    KrdsHeaderUtility,
     KrdsIdentifier,
+    KrdsInPageNavigation,
     KrdsLayout,
-    KrdsMainMenu,
-    KrdsMasthead,
     KrdsPagination,
     KrdsSideNavigation,
     KrdsSkipLink,
-    KrdsStep,
-    KrdsStepIndicator,
+    KrdsStructuredItem,
+    KrdsStructuredList,
     KrdsTable,
+    KrdsTableCell,
     KrdsTabs,
     KrdsTabPanel,
-    KrdsTooltip
+    KrdsTextList
   ],
   template: `
-    <div krdsLayout class="krds-playground vp-raw">
+    <div krdsLayout class="krds-playground vp-raw" [scrollDetection]="false">
       <div krdsSkipLink><a href="#container">본문 바로가기</a></div>
-      <div krdsMasthead role="region" aria-label="예시 누리집 안내">이 누리집은 KRDS Angular 컴포넌트로 만든 예시 누리집입니다.</div>
-      <header krdsHeader>
-        <div krdsHeaderUtility>
-          <ul class="utility-list">
-            <li><a href="/" class="krds-btn small text">KRDS Angular 문서로 돌아가기</a></li>
-          </ul>
-        </div>
-        <div krdsHeaderBranding>
-          <h2 class="logo">
-            <a class="pg-brand" href="/playground"><img src="/logo.svg" alt="" width="48" height="48" /><span>KRDS Angular</span></a>
-          </h2>
-          <div class="header-actions">
-            <a href="/components/" class="btn-navi sch">컴포넌트 찾기</a
-            ><button
-              type="button"
-              class="btn-navi all"
-              aria-controls="mobile-nav"
-              [attr.aria-expanded]="menuOpen()"
-              (click)="menuOpen.set(true)"
-            >
-              전체메뉴
-            </button>
-          </div>
-        </div>
-        <krds-main-menu [items]="menu" /><krds-main-menu krdsHeaderMobile variant="mobile" [items]="menu" [(open)]="menuOpen" />
-      </header>
+      <pg-header [(language)]="language" />
       <main id="container" tabindex="-1">
         <div class="inner in-between">
-          <nav krdsSideNavigation heading="플레이그라운드" aria-label="플레이그라운드 구성" [(items)]="sideMenu"></nav>
+          <nav krdsSideNavigation heading="플레이그라운드" aria-label="플레이그라운드 구성" [items]="links"></nav>
           <div class="contents">
             <nav krdsBreadcrumb [items]="[{ text: '홈', href: '/' }, { text: '플레이그라운드' }]"></nav>
-            <h1 class="pg-title">컴포넌트 플레이그라운드</h1>
-            <p class="pg-intro">
-              KRDS Angular 컴포넌트를 실제 공공 누리집처럼 조합했습니다. 메뉴, 입력, 도움말과 모달을 직접 조작해 보세요.
-            </p>
-            <div class="pg-notice">
-              <strong>체험용 화면입니다.</strong> 입력한 정보는 서버로 전송하지 않습니다. 설치 패키지는
-              <code>&#64;krds.ui/angular</code>입니다.
-            </div>
-            <nav class="pg-links" aria-label="이 페이지의 구성">
-              @for (section of sections; track section.id) {
-                <a [href]="'#' + section.id">{{ section.title }}</a>
-              }
-            </nav>
+            <pg-introduction [language]="language()" />
+            <krds-in-page-navigation [items]="links" />
             <section id="pg-form" class="pg-part" aria-labelledby="pg-form-title">
               <h2 id="pg-form-title">입력·선택</h2>
               <pg-application-form />
             </section>
             <section id="pg-feedback" class="pg-part" aria-labelledby="pg-feedback-title">
               <h2 id="pg-feedback-title">피드백</h2>
-              <p class="pg-hint">이전·다음 단계 버튼으로 단계 표시기의 상태를 바꿔 보세요.</p>
-              <ol krdsStepIndicator [current]="step()">
-                <li krdsStep step="1단계">신청</li>
-                <li krdsStep step="2단계">서류 검토</li>
-                <li krdsStep step="3단계">처리</li>
-                <li krdsStep step="4단계">완료</li>
-              </ol>
-              <div class="pg-links">
-                <button krdsButton variant="tertiary" [disabled]="step() === 0" (click)="step.set(step() - 1)">이전 단계</button
-                ><button krdsButton [disabled]="step() === 3" (click)="step.set(step() + 1)">다음 단계</button>
-              </div>
-              <p role="status">현재 단계: {{ step() + 1 }} / 4</p>
-              <div class="pg-row pg-section">
-                <span krdsBadge type="bg-light" color="information">처리 중</span><span krdsBadge type="bg-light" color="success">완료</span
-                ><span krdsBadge type="bg-light" color="gray">접수</span>
-              </div>
+              <pg-feedback [count]="records.length" />
             </section>
             <section id="pg-help" class="pg-part" aria-labelledby="pg-help-title">
               <h2 id="pg-help-title">도움</h2>
-              <krds-tooltip content="예시 화면에서는 본인 인증이나 실제 민원 신청을 진행하지 않습니다.">본인 인증 안내</krds-tooltip>
-              <div class="pg-section">
-                <h3>자주 묻는 질문</h3>
-                <div krdsAccordion headingLevel="4" [(open)]="faqOpen">
-                  <krds-accordion-item value="demo" label="실제 민원을 신청할 수 있나요?"
-                    >컴포넌트 동작을 확인하는 체험용 화면입니다. 입력한 정보는 저장하거나 전송하지 않습니다.</krds-accordion-item
-                  >
-                  <krds-accordion-item value="package" label="어떤 패키지를 설치하나요?"
-                    ><code>npm install &#64;krds.ui/angular</code>로 설치합니다.
-                    <a href="/guide/getting-started">설치와 스타일 설정 보기</a></krds-accordion-item
-                  >
-                </div>
-              </div>
+              <pg-assistance />
             </section>
             <section id="pg-content" class="pg-part" aria-labelledby="pg-content-title">
               <h2 id="pg-content-title">레이아웃 및 표현</h2>
               <krds-tabs [tabs]="tabs">
-                <ng-template krdsTabPanel="overview"
-                  ><p>KRDS의 폼, 안내, 탐색 요소를 조합해 일관된 공공서비스 화면을 구성할 수 있습니다.</p></ng-template
-                >
-                <ng-template krdsTabPanel="process"
-                  ><ol class="krds-info-list ordered">
+                <ng-template krdsTabPanel="overview">
+                  <ul krdsStructuredList [full]="false" class="pg-services">
+                    @for (item of examples; track item.href) {
+                      <li krdsStructuredItem>
+                        <div class="card-body">
+                          <a class="c-text" [href]="item.href">
+                            <p class="c-tit">
+                              <span class="span">{{ item.title }}</span>
+                            </p>
+                            <p class="c-txt">{{ item.description }}</p>
+                          </a>
+                        </div>
+                      </li>
+                    }
+                  </ul>
+                </ng-template>
+                <ng-template krdsTabPanel="process">
+                  <ol krdsTextList variant="ordered">
                     <li>신청 내용을 입력합니다.</li>
                     <li>입력 오류를 확인하고 수정합니다.</li>
                     <li>확인 모달에서 예시 신청 결과를 확인합니다.</li>
-                  </ol></ng-template
-                >
+                  </ol>
+                </ng-template>
               </krds-tabs>
+              <krds-disclosure label="체험을 마친 뒤에는" class="pg-section">
+                <ul krdsTextList>
+                  <li>신청서의 초기화 버튼을 누르면 입력값과 첨부 목록이 지워집니다.</li>
+                  <li>컴포넌트 찾기에서 사용한 요소의 이름을 검색해 코드 예제를 확인하세요.</li>
+                </ul>
+              </krds-disclosure>
             </section>
             <section id="pg-navigation" class="pg-part" aria-labelledby="pg-navigation-title">
               <h2 id="pg-navigation-title">탐색·액션</h2>
               <p class="pg-hint">페이지를 바꾸면 아래 표의 예시 민원 내역도 바뀝니다.</p>
               <div class="pg-table">
-                <krds-table
-                  caption="예시 민원 처리 현황"
-                  tableClass="col data"
-                  [columns]="columns"
-                  [rows]="records.slice((page() - 1) * 2, page() * 2)"
-                />
+                <krds-table caption="예시 민원 처리 현황" tableClass="col data" [columns]="columns" [rows]="rows()">
+                  <ng-template krdsCell="status" [krdsCellOf]="records" let-row>
+                    <span
+                      krdsBadge
+                      type="bg-light"
+                      [color]="row.status === '완료' ? 'success' : row.status === '접수' ? 'gray' : 'information'"
+                      >{{ row.status }}</span
+                    >
+                  </ng-template>
+                </krds-table>
               </div>
-              <nav krdsPagination [max]="3" [(page)]="page"></nav>
-              <p role="status" class="pg-hint">현재 페이지: {{ page() }} / 3</p>
-              <button krdsButton variant="tertiary" (click)="backToContent()">본문 처음으로</button>
+              <nav krdsPagination [max]="pageCount" [(page)]="page"></nav>
+              <p role="status" class="pg-hint">현재 페이지: {{ page() }} / {{ pageCount }}</p>
+              <div class="pg-row">
+                <a class="krds-btn medium text" href="https://github.com/Initializer-org/krds-angular/issues"
+                  >문의 및 건의 <i class="svg-icon ico-angle right" aria-hidden="true"></i
+                ></a>
+                <button krdsButton type="button" class="pg-top" variant="tertiary" size="medium" (click)="backToContent()">
+                  <i class="svg-icon ico-go-top" aria-hidden="true"></i><span>본문 처음으로</span>
+                </button>
+              </div>
             </section>
           </div>
         </div>
@@ -202,7 +165,7 @@ interface RecordRow {
           <div class="f-link">
             <div class="link-go">
               <a href="https://github.com/Initializer-org/krds-angular" class="krds-btn medium text">GitHub</a
-              ><a href="https://www.npmjs.com/package/@krds.ui/angular" class="krds-btn medium text">npm 패키지</a>
+              ><a [href]="npmUrl" class="krds-btn medium text">npm 패키지</a>
             </div>
           </div>
         </div>
@@ -218,34 +181,19 @@ interface RecordRow {
   `
 })
 export default class Playground {
-  readonly sections = sections
-  readonly menuOpen = signal(false)
-  readonly step = signal(0)
+  readonly npmUrl = npmUrl
+  readonly language = signal('ko')
+  readonly links = sections.map(({ id, title }) => ({ text: title, href: '#' + id }))
   readonly page = signal(1)
-  readonly faqOpen = signal<string | null>(null)
+  readonly examples = [
+    { title: '증명서 발급', description: '증명서 종류를 선택하고 서류를 첨부하는 과정을 연습합니다.', href: '#pg-form' },
+    { title: '신청 내역 조회', description: '페이지별로 예시 신청일과 처리 상태를 확인합니다.', href: '#pg-navigation' }
+  ]
   readonly tabs = [
     { id: 'overview', label: '서비스 개요' },
     { id: 'process', label: '이용 절차' }
   ]
-  readonly sideMenu = signal<KrdsSideNavItem[]>(sections.map(({ id, title }) => ({ text: title, href: '#' + id })))
-  readonly menu: KrdsMainMenuItem[] = [
-    {
-      text: '시작하기',
-      items: [
-        { text: '설치와 사용법', href: '/guide/getting-started' },
-        { text: '컴포넌트 목록', href: '/components/' },
-        { text: '자주 묻는 질문', href: '/guide/faq' }
-      ]
-    },
-    {
-      text: '컴포넌트',
-      subItems: componentGroups.map(group => ({
-        text: group.text,
-        items: group.pages.map(([text, slug]) => ({ text, href: '/components/' + slug }))
-      }))
-    },
-    { text: 'npm 패키지', href: 'https://www.npmjs.com/package/@krds.ui/angular', external: true }
-  ]
+
   readonly columns: KrdsTableColumn<RecordRow>[] = [
     { name: 'title', label: '민원명', field: 'title' },
     { name: 'date', label: '신청일', field: 'date' },
@@ -259,6 +207,55 @@ export default class Playground {
     { title: '지방세 납세증명', date: '2026.10.11', status: '처리 중' },
     { title: '가족관계증명서 발급', date: '2026.10.13', status: '접수' }
   ]
+
+  readonly pageSize = 2
+  readonly pageCount = Math.ceil(this.records.length / this.pageSize)
+  readonly rows = computed(() => this.records.slice((this.page() - 1) * this.pageSize, this.page() * this.pageSize))
+
+  constructor() {
+    const root = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
+    const destroy = inject(DestroyRef)
+    afterNextRender(() => {
+      const header = root.querySelector<HTMLElement>('#krds-header')!
+      const masthead = root.querySelector<HTMLElement>('#krds-masthead')!
+      const wrap = root.querySelector<HTMLElement>('.krds-playground')!
+      const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('.krds-side-navigation a'))
+      const targets = this.links.map(link => root.querySelector(link.href)!)
+      let current = -1
+      const update = () => {
+        const threshold = Math.max(header.getBoundingClientRect().height + 40, window.innerHeight * 0.25)
+        const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+        const index = bottom
+          ? targets.length - 1
+          : Math.max(0, targets.filter(el => el.getBoundingClientRect().top <= threshold).length - 1)
+        if (index === current) return
+        // 기본 사이드 메뉴의 expanded는 하위 메뉴를 여는 값이므로 현재 섹션은 링크에 표시한다.
+        links[current]?.removeAttribute('aria-current')
+        links[current]?.classList.remove('selected')
+        links[index].setAttribute('aria-current', 'location')
+        links[index].classList.add('selected')
+        current = index
+      }
+      const measure = () => {
+        const zoom = Number(getComputedStyle(document.body).zoom) || 1
+        wrap.style.setProperty('--pg-header', header.offsetHeight + 'px')
+        wrap.style.setProperty('--pg-banner', masthead.offsetHeight + 'px')
+        wrap.style.setProperty('--pg-height', window.innerHeight / zoom + 'px')
+        update()
+      }
+      const observer = new ResizeObserver(measure)
+      observer.observe(header)
+      observer.observe(wrap)
+      window.addEventListener('scroll', update, { passive: true })
+      window.addEventListener('resize', measure)
+      destroy.onDestroy(() => {
+        observer.disconnect()
+        window.removeEventListener('scroll', update)
+        window.removeEventListener('resize', measure)
+      })
+    })
+  }
+
   backToContent() {
     document.getElementById('container')?.focus()
     window.scrollTo({ top: 0, behavior: 'smooth' })

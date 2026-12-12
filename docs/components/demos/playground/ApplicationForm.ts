@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core'
+import { Component, computed, signal } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import {
   KrdsButton,
   KrdsCheckbox,
   KrdsControl,
   KrdsDateInput,
+  KrdsFileUpload,
   KrdsFormGroup,
   KrdsInput,
   KrdsModal,
@@ -13,10 +14,11 @@ import {
   KrdsCheckArea,
   KrdsSelect,
   KrdsTextarea,
-  KrdsToggleSwitch
+  KrdsToggleSwitch,
+  type KrdsFileInfo
 } from '@krds.ui/angular'
 
-const initial = () => ({ name: '', type: '', date: '', content: '', receive: 'online', agree: false, notify: true })
+const initial = () => ({ name: '', phone: '', type: '', date: '', content: '', receive: 'online', agree: false, notify: true })
 @Component({
   selector: 'pg-application-form',
   imports: [
@@ -25,6 +27,7 @@ const initial = () => ({ name: '', type: '', date: '', content: '', receive: 'on
     KrdsCheckbox,
     KrdsControl,
     KrdsDateInput,
+    KrdsFileUpload,
     KrdsFormGroup,
     KrdsInput,
     KrdsModal,
@@ -38,10 +41,13 @@ const initial = () => ({ name: '', type: '', date: '', content: '', receive: 'on
   template: `
     <div class="pg-section">
       <h3>민원 신청서</h3>
-      <p class="pg-hint">필수 항목을 비운 채 신청하면 오류 상태를 볼 수 있습니다.</p>
+      <p class="pg-hint">가상의 이름과 예시 파일로 연습하세요. 필수 항목을 비우면 첫 번째 오류로 이동합니다.</p>
       <form class="pg-stack" novalidate (ngSubmit)="submit()">
         <krds-form-group label="이름 (필수)" [hint]="nameError" [state]="nameError ? 'error' : 'default'">
           <input krdsInput id="pg-name" name="name" required placeholder="홍길동" [(ngModel)]="form.name" />
+        </krds-form-group>
+        <krds-form-group label="연락처 (선택)">
+          <input type="tel" krdsInput name="phone" placeholder="010-0000-0000" autocomplete="off" [(ngModel)]="form.phone" />
         </krds-form-group>
         <krds-form-group label="신청 유형 (필수)" [hint]="typeError" [state]="typeError ? 'error' : 'default'">
           <select krdsSelect id="pg-type" name="type" required [(ngModel)]="form.type">
@@ -64,11 +70,35 @@ const initial = () => ({ name: '', type: '', date: '', content: '', receive: 'on
               [(ngModel)]="form.content"
             ></textarea></krds-textarea
         ></krds-form-group>
-        <fieldset krdsCheckArea>
+        <fieldset>
           <legend class="pg-legend">수령 방법</legend>
-          <krds-radio><input krdsControl type="radio" name="receive" value="online" [(ngModel)]="form.receive" />온라인</krds-radio>
-          <krds-radio><input krdsControl type="radio" name="receive" value="visit" [(ngModel)]="form.receive" />방문</krds-radio>
+          <div krdsCheckArea>
+            <krds-radio><input krdsControl type="radio" name="receive" value="online" [(ngModel)]="form.receive" />온라인</krds-radio>
+            <krds-radio><input krdsControl type="radio" name="receive" value="post" [(ngModel)]="form.receive" />우편</krds-radio>
+            <krds-radio><input krdsControl type="radio" name="receive" value="visit" [(ngModel)]="form.receive" />방문</krds-radio>
+          </div>
         </fieldset>
+        <div>
+          <krds-file-upload
+            id="pg-files"
+            tabindex="-1"
+            role="group"
+            aria-label="증빙 서류"
+            heading="증빙 서류 (선택)"
+            description="PDF, JPG, PNG 파일을 최대 3개까지 첨부할 수 있습니다. 파일당 10MB 이하이며 서버에 전송되지 않습니다."
+            accept=".pdf,.jpg,.jpeg,.png"
+            [maxFiles]="3"
+            [maxFileSize]="sizeLimit"
+            [(files)]="files"
+            [attr.aria-describedby]="invalidFile() ? 'pg-file-error' : null"
+          />
+          @if (invalidFile()) {
+            <p id="pg-file-error" class="pg-error" role="alert">형식이나 용량이 맞지 않는 파일을 삭제해 주세요.</p>
+          }
+          @if (validCount() === 3) {
+            <p role="status">파일을 추가하려면 먼저 첨부한 파일을 삭제하세요.</p>
+          }
+        </div>
         <krds-toggle-switch
           ><input krdsControl type="checkbox" name="notify" [(ngModel)]="form.notify" />처리 결과 알림 받기</krds-toggle-switch
         >
@@ -95,7 +125,10 @@ const initial = () => ({ name: '', type: '', date: '', content: '', receive: 'on
         </div>
       </form>
       <krds-modal heading="예시 신청 완료" [(open)]="open"
-        ><p>{{ form.name }}님의 입력을 확인했습니다. 체험용 화면이므로 실제 신청이나 정보 전송은 이루어지지 않았습니다.</p>
+        ><p>
+          {{ form.name }}님의 입력을 확인했습니다. 첨부 파일은 {{ files().length }}개입니다. 실제 신청이나 정보 전송은 이루어지지
+          않았습니다.
+        </p>
         <div krdsModalFooter><button krdsButton type="button" (click)="open.set(false)">닫기</button></div></krds-modal
       >
     </div>
@@ -103,6 +136,11 @@ const initial = () => ({ name: '', type: '', date: '', content: '', receive: 'on
 })
 export default class ApplicationForm {
   form = initial()
+  // 업로드 컴포넌트는 상한값 이상을 거부하므로 정확히 10MB까지 허용한다.
+  readonly sizeLimit = 10 * 1024 * 1024 + 1
+  readonly files = signal<KrdsFileInfo[]>([])
+  readonly validCount = computed(() => this.files().filter(file => file.status !== 'error').length)
+  readonly invalidFile = computed(() => this.validCount() !== this.files().length)
   readonly submitted = signal(false)
   readonly open = signal(false)
   get nameError() {
@@ -116,12 +154,21 @@ export default class ApplicationForm {
   }
   submit() {
     this.submitted.set(true)
-    const missing = this.nameError ? 'pg-name' : this.typeError ? 'pg-type' : this.agreeError ? 'pg-agree' : ''
-    if (missing) document.getElementById(missing)?.focus()
+    const missing = this.nameError
+      ? 'pg-name'
+      : this.typeError
+        ? 'pg-type'
+        : this.invalidFile()
+          ? 'pg-files'
+          : this.agreeError
+            ? 'pg-agree'
+            : ''
+    if (missing) requestAnimationFrame(() => document.getElementById(missing)?.focus())
     else this.open.set(true)
   }
   reset() {
     this.form = initial()
+    this.files.set([])
     this.submitted.set(false)
   }
 }

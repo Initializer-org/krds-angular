@@ -92,7 +92,7 @@ try {
     }
     if (path === '/playground') {
       try {
-        for (const width of [1920, 1440, 1024, 390]) {
+        for (const width of [1920, 1440, 1024, 768, 390, 320]) {
           await page.setViewportSize({ width, height: 1080 })
           const layout = await page.evaluate(() => ({
             menuRight: document.querySelector('.krds-side-navigation').getBoundingClientRect().right,
@@ -108,31 +108,108 @@ try {
         }
         await page.setViewportSize({ width: 1200, height: 900 })
 
-        await page.getByRole('button', { name: '예시 신청하기', exact: true }).click()
+        const button = name => page.getByRole('button', { name, exact: true })
+        const header = page.getByRole('banner')
+        const link = (area, name) => area.getByRole('link', { name, exact: true })
+        const npmUrl = 'https://www.npmjs.com/package/@krds.ui/angular'
+        assert.equal(await link(header, '시작하기').getAttribute('href'), '/guide/getting-started')
+        assert.equal(await link(header, 'npm 패키지').getAttribute('href'), npmUrl)
+        await button('컴포넌트').click()
+        await button('탐색').click()
+        await link(header, '페이지네이션 Pagination').waitFor({ state: 'visible' })
+        await page.keyboard.press('Escape')
+
+        await button('컴포넌트 찾기').click()
+        const search = page.getByRole('searchbox', { name: '컴포넌트 이름 또는 분류' })
+        await page.locator('.pg-search input:focus').waitFor()
+        for (const term of ['파일업로드', 'FileUpload', '입력']) {
+          await search.fill(term)
+          await page.locator('.pg-search a[href="/components/file-upload"]').waitFor()
+        }
+        await search.fill('결과없는검색어')
+        await page.getByText(/검색 결과가 없습니다/).waitFor()
+        await page.keyboard.press('Escape')
+        await page.locator('.btn-navi.sch:focus').waitFor()
+
+        await button('안내 언어 한국어').press('ArrowDown')
+        await header.locator('a[lang="ko"]:focus').waitFor()
+        await page.keyboard.press('ArrowDown')
+        await header.locator('a[lang="en"]:focus').waitFor()
+        await page.keyboard.press('Enter')
+        await page.getByRole('heading', { name: 'Component playground' }).waitFor()
+        await button('안내 언어 English').click()
+        await link(header, '한국어').click()
+        await button('다음 안내').click()
+        await page.getByRole('heading', { name: '처리 상태 확인' }).waitFor()
+
+        await button('예시 신청하기').click()
         await page.waitForFunction(() => document.activeElement?.id === 'pg-name')
         await page.getByText('이름을 입력해 주세요.', { exact: true }).waitFor({ state: 'visible' })
         await page.getByRole('textbox', { name: '이름 (필수)', exact: true }).fill('체험 사용자')
         await page.getByRole('combobox', { name: '신청 유형 (필수)', exact: true }).selectOption('certificate')
         await page.getByText('개인정보 수집·이용 동의 (필수)', { exact: true }).click()
-        await page.getByRole('button', { name: '예시 신청하기', exact: true }).click()
+        const files = page.locator('#pg-files')
+        await files.locator('input[type="file"]').setInputFiles([
+          { name: 'invalid.txt', mimeType: 'text/plain', buffer: Buffer.from('test') },
+          { name: 'sample.pdf', mimeType: 'application/pdf', buffer: Buffer.from('test') }
+        ])
+        await button('예시 신청하기').click()
+        await page.locator('#pg-files:focus[aria-describedby="pg-file-error"]').waitFor()
+        await files.locator('.is-error button').click()
+        await page.locator('#pg-file-error').waitFor({ state: 'hidden' })
+        await button('예시 신청하기').click()
         const dialog = page.getByRole('dialog')
         await dialog.waitFor({ state: 'visible' })
-        assert.match(await dialog.innerText(), /체험 사용자님의 입력을 확인했습니다/)
+        assert.match(await dialog.innerText(), /체험 사용자님의 입력을 확인했습니다. 첨부 파일은 1개입니다/)
         await dialog.getByRole('button', { name: '닫기', exact: true }).first().click()
         await dialog.waitFor({ state: 'hidden' })
         await page.getByRole('button', { name: '초기화', exact: true }).click()
         await page.waitForFunction(() => document.querySelector('#pg-name').value === '')
         assert.equal(await page.locator('#pg-agree').isChecked(), false)
-        await page.getByRole('button', { name: '다음 단계', exact: true }).click()
+        assert.equal(await files.locator('.upload-list li').count(), 0)
+
+        await page.getByRole('menuitem', { name: '피드백' }).click()
+        await page.locator('.krds-side-navigation [href="#pg-feedback"][aria-current="location"]').waitFor()
+        await button('다음 단계').click()
         await page.getByText('현재 단계: 2 / 4', { exact: true }).waitFor({ state: 'visible' })
+        await button('청년 삭제').click()
+        await button('되돌리기').click()
+        await button('청년 삭제').waitFor()
+        await button('처리 결과 불러오기').click()
+        await page.locator('.pg-spinner').waitFor()
+        await page.getByText(/예시 민원 6건을 확인했습니다/).waitFor()
+
+        await button('신청서 도움말').click()
+        await page.locator('#pg-help-panel .fold:focus').waitFor()
+        await page.keyboard.press('Escape')
+        await page.locator('[aria-controls="pg-help-panel"]:focus').waitFor()
+        await button('따라하기 시작').click()
+        await button('다음으로').click()
+        await button('다음으로').click()
+        await button('신청서 작성하기').click()
+        await page.locator('#pg-name:focus').waitFor()
+        await button('어떤 패키지를 설치하나요?').click()
+        await page.getByText('npm install @krds.ui/angular', { exact: true }).waitFor()
         await page.getByRole('link', { name: '2', exact: true }).click()
         await page.getByText('여권 재발급', { exact: true }).waitFor({ state: 'visible' })
         assert.equal(await page.getByText('주민등록표 등본 발급', { exact: true }).count(), 0)
         await page.setViewportSize({ width: 390, height: 844 })
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
         await page.getByRole('button', { name: '전체메뉴', exact: true }).click()
-        await page.getByRole('button', { name: '전체메뉴 닫기', exact: true }).click()
+        assert.equal(await link(header, 'npm 패키지').getAttribute('href'), npmUrl)
+        assert.equal(await link(header, '설치와 사용법').getAttribute('href'), '/guide/getting-started')
+        await button('전체메뉴 닫기').click()
         await page.waitForFunction(() => document.querySelector('[aria-controls="mobile-nav"]').getAttribute('aria-expanded') === 'false')
+        await page.setViewportSize({ width: 320, height: 720 })
+        await button('화면크기').click()
+        await button('가장 크게').click()
+        await page.waitForFunction(() => Number(getComputedStyle(document.body).zoom) === 1.5)
+        const brand = await page.locator('.pg-brand span').boundingBox()
+        const icon = await button('컴포넌트 찾기').boundingBox()
+        assert.ok(brand.x + brand.width <= icon.x, '150% 확대 시 로고와 검색 버튼이 겹침')
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '150% 확대 시 페이지 가로 넘침')
+        await button('화면크기').click()
+        await header.getByRole('button', { name: '초기화' }).click()
       } catch (error) {
         errors.push(`플레이그라운드 동작: ${error.stack}`)
       } finally {

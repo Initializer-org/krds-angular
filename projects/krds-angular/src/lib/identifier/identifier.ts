@@ -9,9 +9,7 @@ import { Component, input } from '@angular/core'
   selector: '[krdsIdentifier]',
   host: { class: 'krds-identifier' },
   template: `
-    <span class="logo"
-      ><span class="sr-only">{{ logoLabel() }}</span></span
-    >
+    <span class="logo"><span class="sr-only">{{ logoLabel() }}</span></span>
     <span class="ban-txt"><ng-content /></span>
   `
 })

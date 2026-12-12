@@ -172,9 +172,7 @@ let nextId = 0
 
     <ng-template #more>
       @if (moreHref(); as href) {
-        <a class="swiper-button-more" [href]="href"
-          ><span class="sr-only">{{ moreLabel() }}</span></a
-        >
+        <a class="swiper-button-more" [href]="href"><span class="sr-only">{{ moreLabel() }}</span></a>
       }
     </ng-template>
   `,

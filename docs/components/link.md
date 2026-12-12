@@ -1,6 +1,6 @@
 # 링크 Link
 
-링크는 다른 서비스/애플리케이션, 한 서비스 내의 다른 화면, 한 화면 내의 다른 섹션 등으로 이동하는 데 사용되는 탐색 요소이다.
+기본 앵커에 `krdsLink`를 붙여 이동 경로와 새 창 동작을 `href`, `target`, `rel`로 지정합니다.
 
 ## 기본
 
@@ -23,6 +23,10 @@
 <div class="demo vp-raw"><AngularDemo name="link/External" /></div>
 
 <<< ./demos/link/External.ts
+
+## 다운로드와 화면 전환에도 버튼을 써야 하나요? {#usage-tip}
+
+파일이나 페이지의 주소가 있다면 링크를 사용하고 목적지를 문구에 포함합니다. 저장 요청이나 대화 상자 열기처럼 현재 화면에서 실행할 동작에는 [버튼](/components/button)을 사용합니다.
 
 ## API
 

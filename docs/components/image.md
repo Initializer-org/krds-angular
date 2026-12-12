@@ -1,6 +1,6 @@
 # 이미지 Image
 
-이미지는 콘텐츠 양식 중 하나로 단일 이미지 또는 이미지 시퀀스로 표현될 수 있다. 이미지를 적절하게 사용하게 되면 사용자는 텍스트보다 효과적으로 정보를 인지할 수 있으며, 텍스트로 표현하기 어려운 정보를 전달할 수 있다.
+기본 이미지에 `krdsImage`를 붙이고 `alt`로 이미지가 전달하는 정보를 설명합니다.
 
 ## 기본
 
@@ -34,6 +34,10 @@
 - 컴포넌트는 내용이 적절한지까지 확인하지 못합니다. 이미지와 인접한 글과 같은 내용, 이미지에 없는 정보는 넣지 않습니다.
 - 글자를 이미지로 만들지 말고 마크업 텍스트로 제공합니다.
 - `alt`를 빠뜨린 경우는 컴포넌트가 잡지 않습니다. `krdsImage`를 붙이지 않은 `<img>`까지 함께 검사하려면 angular-eslint의 [`template/alt-text` 규칙](https://github.com/angular-eslint/angular-eslint/blob/main/packages/eslint-plugin-template/docs/rules/alt-text.md)을 씁니다.
+
+## 장식용 이미지에도 대체 텍스트가 필요한가요? {#usage-tip}
+
+정보를 추가하지 않는 장식 이미지에는 빈 `alt=""`를 지정합니다. 이미지가 [링크](/components/link)의 유일한 내용이라면 이동할 목적지를 설명합니다.
 
 ## API
 

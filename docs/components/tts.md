@@ -1,6 +1,6 @@
 # 음성 지원 TTS
 
-TTS(Text-to-Speech)는 텍스트를 음성으로 변환하여 읽어주는 기능을 제공하는 버튼 컴포넌트이다. Web Speech API를 사용하며, 볼륨 아이콘과 재생 아이콘 두 가지 타입을 지원한다.
+버튼에 `krdsTts`를 붙이고 `[text]`에 안내 문장을 연결해 한국어 읽기와 중지를 제어합니다.
 
 ## 기본
 
@@ -39,6 +39,10 @@ TTS(Text-to-Speech)는 텍스트를 음성으로 변환하여 읽어주는 기�
 <div class="demo vp-raw"><AngularDemo name="tts/Disabled" /></div>
 
 <<< ./demos/tts/Disabled.ts
+
+## 읽어 주기 기능이 있으면 화면 낭독기용 설명을 생략해도 되나요? {#usage-tip}
+
+읽어 주기는 지정한 문장만 재생합니다. 아이콘의 이름이나 조작 안내는 [숨긴 콘텐츠](/components/sr-only) 등으로 별도 제공해 키보드와 화면 낭독기로도 확인할 수 있게 합니다.
 
 ## API
 

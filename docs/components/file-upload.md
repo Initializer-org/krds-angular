@@ -1,6 +1,6 @@
 # 파일 업로드 File upload
 
-파일 업로드는 하나 이상의 디바이스의 로컬 파일을 선택하고 첨부하는 데 사용하는 입력 컴포넌트이다.
+`krds-file-upload`의 `[(files)]`에 `KrdsFileInfo[]`를 연결해 증빙 서류 목록을 관리합니다.
 
 ## 기본
 
@@ -57,6 +57,10 @@
 <div class="demo vp-raw"><AngularDemo name="file-upload/ReadOnly" /></div>
 
 <<< ./demos/file-upload/ReadOnly.ts
+
+## 파일을 선택하면 첨부가 끝난 건가요? {#usage-tip}
+
+파일 선택과 서버 저장은 별도 단계입니다. 전송 중에는 [스피너](/components/spinner)를 표시하고 서버가 저장을 확인한 파일만 완료로 표시하세요. 실패한 파일은 다시 선택하거나 재시도할 수 있게 합니다.
 
 ## API
 

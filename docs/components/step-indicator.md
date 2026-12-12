@@ -1,6 +1,6 @@
 # 단계 표시기 Step indicator
 
-단계 표시기는 서비스 이용을 위해 사용자가 거쳐야 하는 일련의 단계를 시각화하여 표현한 것으로 진행 상태에 대한 피드백을 사용자에게 전달한다.
+순서 목록에 `krdsStepIndicator`를 붙이고 `[current]`로 현재 위치를 지정해 각 `krdsStep`의 진행 상태를 표시합니다.
 
 ## 기본
 
@@ -25,6 +25,10 @@
 <div class="demo vp-raw"><AngularDemo name="step-indicator/WithPageTitle" /></div>
 
 <<< ./demos/step-indicator/WithPageTitle.ts
+
+## 입력 오류가 있어도 다음 단계로 옮겨야 하나요? {#usage-tip}
+
+현재 단계에서 오류를 고칠 수 있게 하고 검증에 성공한 뒤에만 진행 위치를 바꾸세요. 처리 중에는 [스피너](/components/spinner)로 대기 상태를 알려 줍니다.
 
 ## API
 

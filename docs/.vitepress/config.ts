@@ -4,6 +4,7 @@ import angular from '@analogjs/vite-plugin-angular'
 import { defineConfig, postcssIsolateStyles } from 'vitepress'
 import type { HeadConfig, MarkdownRenderer } from 'vitepress'
 import { componentGroups, krdsGuides } from './component-groups.ts'
+import { cursorRule, writeAiFiles } from './llms.ts'
 import { pageDescription } from './pages.ts'
 import { documentationHead, documentationTitle } from './seo.ts'
 
@@ -38,7 +39,7 @@ const docTabs = (md: MarkdownRenderer) => {
   })
 }
 
-/** 컴포넌트 문서의 설명 문단(KRDS 가이드 문장) 아래에 KRDS 공식 가이드 링크 칩을 넣는다 (component-groups.ts의 krdsGuides) */
+/** 컴포넌트 문서의 설명 문단 아래에 KRDS 공식 가이드 링크 칩을 넣는다 (component-groups.ts의 krdsGuides) */
 const krdsGuideLink = (md: MarkdownRenderer) => {
   md.core.ruler.push('krds-guide-link', state => {
     const guide = krdsGuides[/^components\/(.+)\.md$/.exec(state.env.relativePath ?? '')?.[1] ?? '']
@@ -66,6 +67,7 @@ export default defineConfig({
   title: 'KRDS Angular',
   description: siteDescription,
   cleanUrls: true,
+  srcExclude: ['public/**'],
   markdown: {
     // 예제 컴포넌트의 인라인 템플릿(template: `...`)까지 HTML로 강조한다 (Shiki angular-ts는 TypeScript 전체를 포함)
     languageAlias: { ts: 'angular-ts' },
@@ -148,6 +150,9 @@ export default defineConfig({
       .filter(file => /\/PretendardGOV-[\w.-]+\.woff2$/.test(file))
       .map((href): HeadConfig => ['link', { rel: 'preload', href, as: 'font', type: 'font/woff2', crossorigin: '' }])
   },
+  async buildEnd(siteConfig) {
+    await writeAiFiles(siteConfig.srcDir, siteConfig.outDir, siteUrl)
+  },
   themeConfig: {
     logo: { light: '/logo.svg', dark: '/logo-dark.svg', alt: '' },
     // 새 창으로 여는 본문 링크에 ↗ 표시 (예제 영역 .vp-raw는 격리돼 붙지 않음)
@@ -165,6 +170,8 @@ export default defineConfig({
         text: '가이드',
         items: [
           { text: '시작하기', link: '/guide/getting-started' },
+          { text: '민원 신청서 만들기', link: '/guide/application' },
+          { text: 'AI로 개발하기', link: '/guide/ai' },
           { text: '자주 묻는 질문', link: '/guide/faq' },
           { text: '컴포넌트 목록', link: '/components/' }
         ]
@@ -222,7 +229,27 @@ export default defineConfig({
   },
   vite: {
     // 예제(docs/components/demos/*.ts)를 Angular 컴파일러로 빌드한다. 템플릿 타입 검사는 pnpm docs:check(ngc)가 맡는다
-    plugins: [angular({ tsconfig: resolve(root, 'docs/tsconfig.json') })],
+    plugins: [
+      {
+        // 개발 서버용 AI 지침 파일: Cursor 규칙 파일은 빌드 때만 만들어지므로 여기서 만들어 보내고,
+        // public의 .md는 charset 없이 나가 브라우저에서 한글이 깨지므로 UTF-8을 명시한다 (GitHub Pages는 charset을 붙여 줌)
+        name: 'krds-ai-files',
+        configureServer(server) {
+          const docsDir = resolve(import.meta.dirname, '..')
+          const files: Record<string, () => string> = {
+            '/ai/guidelines.md': () => readFileSync(resolve(docsDir, 'public/ai/guidelines.md'), 'utf-8'),
+            '/ai/krds-angular.mdc': () => cursorRule(docsDir)
+          }
+          server.middlewares.use((request, response, next) => {
+            const file = files[request.url?.split('?')[0] ?? '']
+            if (!file) return next()
+            response.setHeader('Content-Type', 'text/markdown; charset=utf-8')
+            response.end(file())
+          })
+        }
+      },
+      angular({ tsconfig: resolve(root, 'docs/tsconfig.json') })
+    ],
     // Angular 플러그인은 Vite의 TypeScript 변환을 끄므로, 개발 서버에서 문서 테마(.vitepress)의 TypeScript는 Vite가 그대로 변환하게 둔다
     oxc: { include: /\/docs\/\.vitepress\/.*\.ts$/ },
     resolve: {

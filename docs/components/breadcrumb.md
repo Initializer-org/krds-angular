@@ -1,6 +1,6 @@
 # 브레드크럼 Breadcrumb
 
-브레드크럼은 탐색 계층 구조를 표시하여 사용자가 현재 위치를 파악하고 계층 구조의 수준을 이동할 수 있게 해준다. 브레드크럼을 통해 사용자는 탐색 중인 화면의 상위 수준 화면으로 이동할 수 있다.
+`nav` 요소에 `krdsBreadcrumb`를 붙이고 `[items]`로 현재 화면까지의 메뉴 계층을 전달합니다.
 
 ## 기본
 
@@ -11,6 +11,10 @@
 <div class="demo vp-raw"><AngularDemo name="breadcrumb/Basic" /></div>
 
 <<< ./demos/breadcrumb/Basic.ts
+
+## 현재 페이지도 링크로 만들어야 하나요? {#usage-tip}
+
+마지막에는 현재 페이지 이름을 두고 상위 경로만 이동할 수 있게 합니다. 같은 페이지의 소제목으로 이동하려면 [본문 내 탐색](/components/in-page-navigation)을 사용합니다.
 
 ## API
 

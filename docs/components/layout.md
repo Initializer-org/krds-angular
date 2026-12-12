@@ -1,6 +1,6 @@
 # 레이아웃 Layout
 
-웹사이트의 전체 레이아웃 구조를 제공하는 컴포넌트이다. 스크롤 방향에 따라 자동으로 scroll-up/scroll-down 클래스를 추가한다.
+최상위 컨테이너에 `krdsLayout`을 붙이면 `id="wrap"`과 `g-wrap` 클래스가 적용되고 스크롤 방향을 구분할 수 있습니다.
 
 ## 기본
 
@@ -17,6 +17,10 @@
 <DemoFrame src="/frame/layout/scroll-disabled" title="스크롤 감지를 끈 레이아웃 예제" :height="240" />
 
 <<< ./demos/layout/ScrollDisabled.ts
+
+## 상단 메뉴 아래에 본문이 가려지면 무엇을 확인하나요? {#usage-tip}
+
+고정 [헤더](/components/header)의 높이와 본문 시작 위치를 함께 확인하세요. 본문 제목으로 이동할 때는 `scroll-margin-top`에 필요한 여백을 지정합니다.
 
 ## API
 

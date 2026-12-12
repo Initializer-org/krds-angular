@@ -36,6 +36,7 @@ export function documentationHead(context: DocumentationContext): HeadConfig[] {
   const url = `${siteUrl}/${path.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')}`
   const home = path === 'index.md'
   const collection = path === 'components/index.md'
+  const article = !collection && /^(guide|components)\//.test(path)
   const websiteId = `${siteUrl}/#website`
   const softwareId = `${siteUrl}/#software`
   const breadcrumbId = `${url}#breadcrumb`
@@ -82,11 +83,11 @@ export function documentationHead(context: DocumentationContext): HeadConfig[] {
       isPartOf: { '@id': websiteId },
       about: { '@id': softwareId },
       ...(!home && { breadcrumb: { '@id': breadcrumbId } }),
-      ...(!home && !collection && { mainEntity: { '@id': `${url}#article` } }),
+      ...(article && { mainEntity: { '@id': `${url}#article` } }),
       ...(pageData.lastUpdated && { dateModified: new Date(pageData.lastUpdated).toISOString() })
     }
   ]
-  if (!home && !collection) {
+  if (article) {
     graph.push({
       '@type': 'TechArticle',
       '@id': `${url}#article`,

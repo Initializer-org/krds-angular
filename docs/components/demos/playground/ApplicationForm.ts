@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core'
+import { Component, ElementRef, afterRenderEffect, computed, signal, viewChild } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import {
   KrdsButton,
@@ -57,9 +57,13 @@ const initial = () => ({ name: '', phone: '', type: '', date: '', content: '', r
             <option value="proposal">제안·건의</option>
           </select>
         </krds-form-group>
-        <krds-form-group label="희망 처리일"
-          ><krds-date-input><input krdsInput size="medium" name="date" placeholder="YYYY.MM.DD" [(ngModel)]="form.date" /></krds-date-input
-        ></krds-form-group>
+        <krds-form-group label="희망 처리일">
+          @for (key of [calendarKey()]; track key) {
+            <krds-date-input
+              ><input krdsInput id="pg-date" size="medium" name="date" placeholder="YYYY.MM.DD" [(ngModel)]="form.date"
+            /></krds-date-input>
+          }
+        </krds-form-group>
         <krds-form-group label="신청 내용"
           ><krds-textarea [count]="form.content.length" [max]="500">
             <textarea
@@ -135,6 +139,28 @@ const initial = () => ({ name: '', phone: '', type: '', date: '', content: '', r
   `
 })
 export default class ApplicationForm {
+  private readonly dateInput = viewChild.required<KrdsDateInput, ElementRef<HTMLElement>>(KrdsDateInput, { read: ElementRef })
+  readonly calendarKey = signal(0)
+
+  constructor() {
+    let returnFocus = false
+    afterRenderEffect(onCleanup => {
+      const calendar = this.dateInput().nativeElement
+      // 달력 버튼이 예시 신청서를 제출하거나 Enter 제출을 가로채지 않도록 한다.
+      for (const button of calendar.querySelectorAll<HTMLButtonElement>('button:not([type])')) button.type = 'button'
+      const trigger = calendar.querySelector<HTMLButtonElement>('.form-btn-datepicker')!
+      if (returnFocus) trigger.focus({ preventScroll: true })
+      // 닫힌 달력의 임시 선택은 버리고 확정한 입력값만 유지한다.
+      const observer = new MutationObserver(() => {
+        if (trigger.getAttribute('aria-expanded') !== 'false') return
+        returnFocus = document.activeElement === trigger
+        this.calendarKey.update(key => key + 1)
+      })
+      observer.observe(trigger, { attributes: true, attributeFilter: ['aria-expanded'] })
+      onCleanup(() => observer.disconnect())
+    })
+  }
+
   form = initial()
   // 업로드 컴포넌트는 상한값 이상을 거부하므로 정확히 10MB까지 허용한다.
   readonly sizeLimit = 10 * 1024 * 1024 + 1

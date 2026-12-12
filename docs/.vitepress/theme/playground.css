@@ -305,6 +305,13 @@ body:has(.krds-playground) {
 .krds-playground .pg-stack :is(input, select, textarea, #pg-files) {
   scroll-margin-top: calc(var(--pg-header, 17rem) + 6rem);
 }
+.krds-playground .pg-stack textarea.krds-input {
+  resize: vertical;
+}
+/* 달력을 닫은 뒤 다시 만든 날짜 입력란에 여백이 늘어나는 애니메이션이 생기지 않게 한다. */
+.krds-playground .pg-stack #pg-date {
+  transition: none;
+}
 .krds-playground :is(pg-introduction, pg-feedback, pg-application-form, pg-assistance, krds-table, krds-disclosure) {
   display: block;
 }

@@ -114,9 +114,9 @@ interface RecordRow {
                 </ng-template>
                 <ng-template krdsTabPanel="process">
                   <ol krdsTextList variant="ordered">
-                    <li>신청 내용을 입력합니다.</li>
-                    <li>입력 오류를 확인하고 수정합니다.</li>
-                    <li>확인 모달에서 예시 신청 결과를 확인합니다.</li>
+                    <li><span class="num">1. </span>신청 내용을 입력합니다.</li>
+                    <li><span class="num">2. </span>입력 오류를 확인하고 수정합니다.</li>
+                    <li><span class="num">3. </span>확인 모달에서 예시 신청 결과를 확인합니다.</li>
                   </ol>
                 </ng-template>
               </krds-tabs>

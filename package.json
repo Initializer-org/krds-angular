@@ -44,7 +44,7 @@
     "oxlint": "^1.97.0",
     "parse5": "8.0.1",
     "playwright": "^1.65.2",
-    "sass": "^1.108.2",
+    "sass": "^1.109.0",
     "typescript": "~6.0.2",
     "vitepress": "2.0.0-alpha.21",
     "vitest": "^5.1.2",

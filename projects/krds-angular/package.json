@@ -26,14 +26,12 @@
   "license": "MIT",
   "author": "Initializer Team",
   "exports": {
-    "./style.css": "./style.css"
+    "./style.css": "./style.css",
+    ".": "./src/public-api.ts"
   },
   "peerDependencies": {
     "@angular/common": "^20.0.0 || ^21.0.0 || ^22.0.0",
     "@angular/core": "^20.0.0 || ^21.0.0 || ^22.0.0"
-  },
-  "dependencies": {
-    "tslib": "^2.3.0"
   },
   "sideEffects": [
     "**/*.css"

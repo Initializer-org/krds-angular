@@ -39,7 +39,6 @@
     "@angular/forms": "^22.3.4",
     "@vitest/browser-playwright": "^5.1.2",
     "axe-core": "^4.14.1",
-    "ng-packagr": "^22.3.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "parse5": "8.1.1",

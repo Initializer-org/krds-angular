@@ -52,7 +52,7 @@ jobs:
       - name: Build library
         run: pnpm build
 
-      # ng-packagr가 만든 dist/krds-angular를 올린다 (저장소 루트 package.json은 private)
+      # ng build가 만든 dist/krds-angular를 올린다 (저장소 루트 package.json은 private)
       - name: Publish to NPM
         working-directory: dist/krds-angular
         run: npm publish

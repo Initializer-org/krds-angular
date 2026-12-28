@@ -13,16 +13,27 @@
       "prefix": "krds",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "configurations": {
             "production": {
               "tsConfig": "projects/krds-angular/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/krds-angular/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "production",
+          "options": {
+            "tsConfig": "projects/krds-angular/tsconfig.lib.json",
+            "outputPath": "dist/krds-angular",
+            "assets": [
+              {
+                "input": "projects/krds-angular/public",
+                "glob": "**/*",
+                "output": "."
+              }
+            ]
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test",

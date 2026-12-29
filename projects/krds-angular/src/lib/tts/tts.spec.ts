@@ -1,19 +1,20 @@
-import { Component } from '@angular/core'
+import { Component, signal } from '@angular/core'
 import { classesOf, expectNoA11yViolations, render } from '../../test/render'
 import { KrdsTts } from './tts'
 
 // 템플릿은 테스트마다 render()에서 덮어쓴다
 @Component({ imports: [KrdsTts], template: '<button krdsTts text="a" label="듣기"></button>' })
 class Host {
+  readonly show = signal(true)
   readonly events: string[] = []
 }
 
 /** 헤드리스 브라우저의 음성 합성 대신, 읽기 시작·끝·오류를 직접 일으키는 가짜 */
-function fakeSpeech() {
+function fakeSpeech(start = true) {
   let current: SpeechSynthesisUtterance | null = null
   const speak = vi.spyOn(window.speechSynthesis, 'speak').mockImplementation(utterance => {
     current = utterance
-    utterance.onstart?.(new Event('start') as SpeechSynthesisEvent)
+    if (start) utterance.onstart?.(new Event('start') as SpeechSynthesisEvent)
   })
   const cancel = vi.spyOn(window.speechSynthesis, 'cancel').mockImplementation(() => undefined)
   return {
@@ -52,15 +53,86 @@ describe('KrdsTts', () => {
       speech.end()
       await new Promise(requestAnimationFrame)
       expect(button.classList).not.toContain('pause')
+      await click(button)
       speech.fail('interrupted')
+      await click(button)
       speech.fail('synthesis-failed')
       expect(host.events).toEqual([
         'play:신청 방법을 안내합니다.',
         'pause',
         'play:신청 방법을 안내합니다.',
         'end',
+        'play:신청 방법을 안내합니다.',
+        'play:신청 방법을 안내합니다.',
         'error:synthesis-failed'
       ])
+    } finally {
+      speech.restore()
+    }
+  })
+
+  it('대기 중인 다른 버튼을 제거해도 재생을 유지하고 재생 버튼을 제거하면 취소한다', async () => {
+    const speech = fakeSpeech()
+    try {
+      const { host, $, click, stable, fixture } = await render(
+        Host,
+        `
+        <button krdsTts text="하나" label="첫째"></button>
+        @if (show()) { <button krdsTts text="둘" label="둘째"></button> }`
+      )
+      await click($('button'))
+      speech.cancel.mockClear()
+      host.show.set(false)
+      await stable()
+      expect(speech.cancel).not.toHaveBeenCalled()
+      fixture.destroy()
+      expect(speech.cancel).toHaveBeenCalledOnce()
+    } finally {
+      speech.restore()
+    }
+  })
+
+  it('재생을 넘겨주면 이전 버튼은 초기화되고 제거해도 새 음성이 유지된다', async () => {
+    const speech = fakeSpeech()
+    try {
+      const { host, $$, click, stable } = await render(
+        Host,
+        `
+        @if (show()) { <button krdsTts text="하나" label="첫째"></button> }
+        <button krdsTts text="둘" label="둘째"></button>`
+      )
+      const [first, second] = $$('button')
+      await click(first)
+      await click(second)
+      expect(first.classList).not.toContain('pause')
+      host.show.set(false)
+      await stable()
+      expect(speech.cancel).toHaveBeenCalledOnce()
+      expect(second.classList).toContain('pause')
+      speech.end()
+    } finally {
+      speech.restore()
+    }
+  })
+
+  it('시작 전 취소하거나 다시 재생해도 이전 음성의 지연 이벤트를 무시한다', async () => {
+    const speech = fakeSpeech(false)
+    try {
+      const { host, $, click, stable } = await render(Host, template)
+      const button = $('button')
+      await click(button)
+      const previous = speech.speak.mock.calls[0][0]
+      await click(button)
+      expect(speech.speak).toHaveBeenCalledOnce()
+      expect(speech.cancel).toHaveBeenCalledOnce()
+      await click(button)
+      speech.speak.mock.calls[1][0].dispatchEvent(new Event('start'))
+      previous.dispatchEvent(new Event('end'))
+      previous.dispatchEvent(new Event('error'))
+      await stable()
+      expect(button.classList).toContain('pause')
+      expect(host.events).toEqual(['play:신청 방법을 안내합니다.', 'pause', 'play:신청 방법을 안내합니다.'])
+      speech.end()
     } finally {
       speech.restore()
     }

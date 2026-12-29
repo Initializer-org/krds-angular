@@ -1,7 +1,37 @@
-import { Component, DOCUMENT, DestroyRef, ElementRef, afterNextRender, inject, input, model, signal, viewChild } from '@angular/core'
+import {
+  Component,
+  DOCUMENT,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  afterRenderEffect,
+  inject,
+  input,
+  model,
+  signal,
+  viewChild
+} from '@angular/core'
 
 /** 콘텐츠 내 탐색 위치에 쓰는 버튼 아래쪽 끝 값을 마지막으로 쓴 패널 */
 let buttonBottomOwner: symbol | null = null
+let nextId = 0
+
+async function focusFirst(panel: HTMLElement, cancelled: () => boolean) {
+  // 패널이 보여도 자식 링크와 버튼은 아직 visibility 전환 중일 수 있다.
+  const transitions = panel
+    .getAnimations({ subtree: true })
+    .filter(
+      animation => 'transitionProperty' in animation && animation.transitionProperty === 'visibility' && animation.playState === 'running'
+    )
+  await Promise.allSettled(transitions.map(animation => animation.finished))
+  if (cancelled() || !panel.isConnected) return
+
+  for (const target of panel.querySelectorAll<HTMLElement>('a[href], button, [tabindex], input, textarea, select')) {
+    if (target.tabIndex < 0 || target.matches(':disabled')) continue
+    target.focus()
+    if (panel.ownerDocument.activeElement === target) break
+  }
+}
 
 /**
  * KRDS 도움 패널. 도움말 버튼으로 오른쪽 패널을 열고, 접어두기로 닫는다 (`[(open)]`).
@@ -22,15 +52,17 @@ let buttonBottomOwner: symbol | null = null
       type="button"
       class="krds-btn small tertiary btn-help-panel expand btn-help-exec"
       (transitionend)="updateOffset()"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="panelId"
       (click)="open.set(true)"
     >
       <i class="svg-icon ico-fold"></i> 도움말
     </button>
-    <div class="krds-help-panel" [class.expand]="open()">
+    <div #panel [id]="panelId" class="krds-help-panel" [class.expand]="open()">
       <div class="help-panel-wrap">
         <div class="help-conts-area">
           <ng-content />
-          <button type="button" class="krds-btn small tertiary btn-help-panel fold" (click)="close()">
+          <button type="button" class="krds-btn small tertiary btn-help-panel fold" (click)="open.set(false)">
             <span class="sr-only">도움말</span> 접어두기 <i class="svg-icon ico-angle right"></i>
           </button>
         </div>
@@ -46,9 +78,10 @@ export class KrdsPanel {
   /** 고정 헤더의 높이를 계산할 때 참조하는 내부 요소의 CSS 선택자 */
   readonly headerInnerSelector = input('#krds-header .header-in')
 
+  protected readonly panelId = `krds-help-panel-${nextId++}`
+  private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel')
   protected readonly headerOffset = signal(0)
   private readonly expand = viewChild.required<ElementRef<HTMLButtonElement>>('expand')
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement
   private readonly document = inject(DOCUMENT)
   private readonly owner = Symbol('KrdsPanel')
   private frame = 0
@@ -68,13 +101,27 @@ export class KrdsPanel {
         if (buttonBottomOwner === this.owner) this.document.documentElement.style.removeProperty('--krds-help-panel--button-bottom')
       })
     })
-  }
 
-  /** 닫고, 패널 안에 있던 초점은 도움말 버튼으로 돌려준다 */
-  protected close() {
-    const focusInside = this.host.querySelector('.krds-help-panel')?.contains(this.document.activeElement)
-    this.open.set(false)
-    if (focusInside) this.expand().nativeElement.focus()
+    // 초기 렌더링에서는 초점을 옮기지 않고, 외부 [(open)] 변경도 버튼 조작과 함께 처리한다.
+    let initialized = false
+    afterRenderEffect(onCleanup => {
+      const open = this.open()
+      if (!initialized) {
+        initialized = true
+        return
+      }
+      const panel = this.panel().nativeElement
+      const previous = this.document.activeElement
+      if (!open) {
+        if (panel.contains(previous)) this.expand().nativeElement.focus()
+        return
+      }
+      let cancelled = false
+      onCleanup(() => {
+        cancelled = true
+      })
+      void focusFirst(panel, () => cancelled || this.document.activeElement !== previous)
+    })
   }
 
   protected updateOffset() {

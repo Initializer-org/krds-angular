@@ -1,5 +1,8 @@
 import { Component, DestroyRef, booleanAttribute, computed, inject, input, output, signal } from '@angular/core'
 
+// cancel()은 창 전체에 적용되므로 현재 요청의 버튼만 취소할 수 있게 한다.
+let stopActiveSpeech: (() => void) | undefined
+
 /** 음성 지원 버튼 크기 */
 export type KrdsTtsSize = 'xsmall' | 'small' | 'medium'
 
@@ -55,18 +58,27 @@ export class KrdsTts {
   )
   protected readonly icon = computed(() => (this.playing() ? 'ico-stop' : this.iconType() === 'play' ? 'ico-play' : 'ico-volume'))
 
+  private current: SpeechSynthesisUtterance | null = null
+
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.stop())
+    inject(DestroyRef).onDestroy(this.stop)
   }
 
-  private stop() {
-    if (typeof window !== 'undefined') window.speechSynthesis?.cancel()
+  private reset() {
+    this.current = null
     this.playing.set(false)
+    stopActiveSpeech = undefined
+  }
+
+  private readonly stop = () => {
+    if (stopActiveSpeech !== this.stop) return
+    this.reset()
+    window.speechSynthesis.cancel()
   }
 
   protected toggle() {
     if (this.disabled()) return
-    if (this.playing()) {
+    if (this.current) {
       this.stop()
       this.pause.emit()
       return
@@ -76,16 +88,23 @@ export class KrdsTts {
       this.error.emit(new Error('SpeechSynthesis API is not supported'))
       return
     }
-    synth.cancel()
+    stopActiveSpeech?.()
     const utterance = new SpeechSynthesisUtterance(this.text())
     utterance.lang = 'ko-KR'
-    utterance.onstart = () => this.playing.set(true)
+    this.current = utterance
+    stopActiveSpeech = this.stop
+    // 취소한 요청이 뒤늦게 보낸 이벤트는 무시한다.
+    utterance.onstart = () => {
+      if (this.current === utterance) this.playing.set(true)
+    }
     utterance.onend = () => {
-      this.playing.set(false)
+      if (this.current !== utterance) return
+      this.reset()
       this.end.emit()
     }
     utterance.onerror = event => {
-      this.playing.set(false)
+      if (this.current !== utterance) return
+      this.reset()
       if (event.error !== 'canceled' && event.error !== 'interrupted') this.error.emit(new Error(event.error))
     }
     synth.speak(utterance)

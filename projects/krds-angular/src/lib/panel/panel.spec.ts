@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core'
-import { expectNoA11yViolations, render, user } from '../../test/render'
+import { controlledBy, expectNoA11yViolations, render, user } from '../../test/render'
 import { KrdsTabPanel, KrdsTabs } from '../tabs/tabs'
 import { KrdsPanel } from './panel'
 
@@ -44,6 +44,45 @@ describe('KrdsPanel', () => {
     expect(host.open()).toBe(false)
     expect(panel.classList).not.toContain('expand')
     expect(document.activeElement).toBe(expand)
+  })
+
+  it('펼침 상태와 제어 대상을 알리고 표시 전환 후 첫 조작 가능한 요소에 초점을 둔다', async () => {
+    const { $, host, stable } = await render(
+      Host,
+      `
+      <krds-panel [(open)]="open">
+        <button disabled>비활성</button><button hidden>숨김</button><button tabindex="-1">탭 제외</button>
+        <a href="#guide">작성 안내</a>
+      </krds-panel>`
+    )
+    const trigger = $('.btn-help-exec')
+    const panel = $('.krds-help-panel')
+    expect(controlledBy(trigger)).toBe(panel)
+    expect(trigger.getAttribute('aria-expanded')).toBe('false')
+    panel.style.transition = 'visibility 100ms 150ms'
+    trigger.focus()
+    await user.keyboard('{Enter}')
+    expect(trigger.getAttribute('aria-expanded')).toBe('true')
+    await vi.waitFor(() => expect(document.activeElement).toBe($('a')))
+    host.open.set(false)
+    await stable()
+    expect(document.activeElement).toBe(trigger)
+  })
+
+  it('전환 도중 패널 밖으로 옮긴 초점은 닫은 뒤에도 유지한다', async () => {
+    const { $, host, stable } = await render(
+      Host,
+      '<button id="other">외부</button><krds-panel [(open)]="open"><a href="#guide">작성 안내</a></krds-panel>'
+    )
+    const panel = $('.krds-help-panel')
+    panel.style.transition = 'visibility 100ms 150ms'
+    await user.click($('.btn-help-exec'))
+    $('#other').focus()
+    await Promise.allSettled(panel.getAnimations({ subtree: true }).map(a => a.finished))
+    expect(document.activeElement).toBe($('#other'))
+    host.open.set(false)
+    await stable()
+    expect(document.activeElement).toBe($('#other'))
   })
 
   it('공식 배너·헤더가 보이면 그 높이만큼 내리고, 헤더가 숨으면 원위치, 버튼 아래쪽 끝을 알린다', async () => {

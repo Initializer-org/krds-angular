@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.4](https://github.com/Initializer-org/krds-angular/compare/v0.1.3...v0.1.4) (2026-12-29)
+
+
+### Bug Fixes
+
+* 도움말 패널 초점 이동과 음성 지원 버튼 간 재생 간섭 수정 ([#69](https://github.com/Initializer-org/krds-angular/issues/69)) ([2e1ad90](https://github.com/Initializer-org/krds-angular/commit/2e1ad9096ab9fc705862a5706a6cf59fb35a7fbc))
+
+
+### Build System
+
+* 라이브러리 빌드를 ng-packagr에서 @angular/build:library로 전환 ([#66](https://github.com/Initializer-org/krds-angular/issues/66)) ([42267f6](https://github.com/Initializer-org/krds-angular/commit/42267f64ff674d6e239e0af98656c25676f5c870))
+
 ## [0.1.3](https://github.com/Initializer-org/krds-angular/compare/v0.1.2...v0.1.3) (2026-12-12)
 
 

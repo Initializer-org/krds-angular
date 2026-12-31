@@ -5,11 +5,9 @@ import { KrdsDisclosure } from '@krds.ui/angular'
   selector: 'demo-disclosure-basic',
   imports: [KrdsDisclosure],
   template: `
-    <krds-disclosure label="신청 서비스안내" [(expanded)]="expanded">
-      <ul class="krds-info-list dash">
-        <li>하나의 아이디로 안전하고 편리하게 여러 전자정부 서비스를 이용할 수 있는 서비스입니다.</li>
-        <li>디지털원패스 이용문의 : 1533-3713 (평일9~18시, 공휴일제외)</li>
-      </ul>
+    <krds-disclosure label="신청 방법 자세히 보기" [(expanded)]="expanded">
+      <p>신청인 이름을 입력하고 본인확인 수단을 선택한 뒤 내용을 확인하세요.</p>
+      <a href="/guide/application">신청서 예제</a>
     </krds-disclosure>
   `
 })

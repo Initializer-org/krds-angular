@@ -1,6 +1,11 @@
+---
+title: 체크박스 필수 동의 검증과 ngModel 연결
+description: 'Angular 체크박스에 krdsControl을 붙이고 선택 상태를 연결하세요. Reactive Forms에서 requiredTrue로 필수 약관만 검사하는 예제를 실행할 수 있습니다.'
+---
+
 # 체크박스 Checkbox
 
-`krds-checkbox` 안에 `krdsControl`을 붙인 체크박스 입력을 넣어 각 약관의 선택 상태를 폼에 연결합니다.
+Angular 체크박스의 값은 `krds-checkbox` 안의 `input krdsControl`에 연결합니다. 필수 약관에는 `Validators.requiredTrue`를 적용하고, 선택 약관에는 검증을 생략합니다.
 
 ## 기본
 
@@ -11,6 +16,16 @@
 <div class="demo vp-raw"><AngularDemo name="checkbox/Basic" /></div>
 
 <<< ./demos/checkbox/Basic.ts
+
+## 필수 약관과 선택 약관을 따로 검사하려면? {#required-consent}
+
+각 체크박스에 별도의 `FormControl`을 연결하세요. 아래 예제에서 ‘문자 알림’만 선택하면 안내가 그대로 남습니다. ‘이용 약관’에 동의하면 문자 알림 설정과 관계없이 다음 단계로 이동할 수 있다는 문구가 표시됩니다.
+
+<div class="demo vp-raw"><AngularDemo name="checkbox/Consent" /></div>
+
+<<< ./demos/checkbox/Consent.ts
+
+[약관의 상세 설명](/components/disclosure)은 접어 둘 수 있습니다. 필수 여부와 동의란은 접힌 영역 밖에 두세요.
 
 ## 사이즈
 

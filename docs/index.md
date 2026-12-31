@@ -44,6 +44,8 @@ npm install @krds.ui/angular
 
 처음 만드는 Angular 폼이라면 [standalone 설정](/guide/getting-started#troubleshooting)부터 확인하세요. [폼 그룹](/components/form-group)에 [입력 필드](/components/input)와 [제출 버튼](/components/button)을 연결하는 코드는 [민원 신청서](/guide/application)에서 실행할 수 있습니다.
 
+[필수 약관과 선택 약관](/components/checkbox#required-consent)을 구분하고 [로그인 폼](/guide/login#prevent-duplicate-submit)에서 버튼과 Enter 키의 중복 제출을 막는 방법을 실습하세요.
+
 ## 컴포넌트 미리보기
 
 공공 서비스 화면을 KRDS Angular 컴포넌트로 조합한 예시입니다. 직접 입력하고 선택해 보세요. 상단 화면 모드 버튼으로 "선명하게 (어두운 배경)" 모드도 확인할 수 있습니다.

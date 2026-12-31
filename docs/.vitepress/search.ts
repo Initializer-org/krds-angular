@@ -14,7 +14,8 @@ const aliases: Record<string, string[]> = {
   modal: ['팝업', '다이얼로그', 'dialog'],
   input: ['텍스트입력', '입력란', '텍스트필드', 'textinput'],
   'language-switcher': ['언어선택', '언어변경', 'languageswitcher'],
-  checkbox: ['체크박스'],
+  checkbox: ['체크박스', '필수동의', 'requiredtrue'],
+  disclosure: ['펼치기', '접기', '더보기'],
   select: ['드롭다운', '셀렉트', '선택상자']
 }
 const pages = new Map(componentGroups.flatMap(group => group.pages))

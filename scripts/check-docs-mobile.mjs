@@ -75,6 +75,30 @@ try {
         assert.equal((await target.innerText()).includes('미지원'), missing)
         await page.keyboard.press('Escape')
       }
+      if (slug === 'components/checkbox') {
+        const group = page.getByRole('group', { name: '신청 동의 항목' })
+        const terms = group.getByRole('checkbox', { name: /이용 약관/ })
+        const status = group.getByRole('status')
+        await group.getByRole('checkbox', { name: /문자 알림/ }).press('Space')
+        assert.equal(await status.innerText(), '이용 약관에 동의해 주세요.')
+        await terms.press('Space')
+        await group.getByText('다음 단계로 이동할 수 있습니다.').waitFor()
+        await terms.press('Space')
+        await group.getByText('이용 약관에 동의해 주세요.').waitFor()
+      }
+      if (slug === 'components/disclosure') {
+        const toggle = page.getByRole('button', { name: '신청 방법 자세히 보기' })
+        const link = page.locator('.demo krds-disclosure a')
+        await toggle.press('Enter')
+        await page.locator('.demo krds-disclosure button[aria-expanded="true"]').waitFor()
+        await page.keyboard.press('Tab')
+        assert(await link.evaluate(el => el === document.activeElement), '펼친 링크에 초점이 가지 않음')
+        await page.keyboard.press('Shift+Tab')
+        await page.keyboard.press('Space')
+        await page.locator('.demo krds-disclosure button[aria-expanded="false"]').waitFor()
+        await page.keyboard.press('Tab')
+        assert(await link.evaluate(el => el !== document.activeElement), '접힌 링크에 초점이 남음')
+      }
     } catch (error) {
       failures.push(`${url} ${error.message}`)
     }
@@ -135,6 +159,10 @@ async function checkSearch(browser) {
     페이지네이션: 'pagination#',
     DatePicker: 'date-input#',
     달력: 'date-input#',
+    필수동의: 'checkbox#',
+    requiredTrue: 'checkbox#',
+    '디스클로저 펼치기': 'disclosure#',
+    '로그인 중복 제출': '/guide/login#',
     'let-row': 'table#api-table-field-let-row',
     ngModel: '/guide/getting-started#ng-model',
     'Angular 설치': '/guide/getting-started#',

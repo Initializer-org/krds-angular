@@ -1,17 +1,13 @@
 ---
-title: 설치와 시작하기
-description: '@krds.ui/angular 설치, Angular 20·21·22 요구사항, 스타일 설정, standalone 컴포넌트와 폼 연동 방법을 안내합니다.'
+title: Angular 설치와 ngModel 폼 예제
+description: 'Angular 20·21·22에서 @krds.ui/angular를 설치하고 angular.json에 스타일을 추가하세요. standalone 컴포넌트에서 입력 필드와 버튼을 만들고 ngModel 연결 오류를 해결합니다.'
 ---
 
 # KRDS Angular 설치와 시작하기
 
-KRDS Angular(`@krds.ui/angular`)는 [KRDS(대한민국 정부 디자인 시스템)](https://www.krds.go.kr/html/site/index.html)를 Angular로 구현한 컴포넌트 라이브러리입니다. [KRDS Vue](https://krds.initializer.org)와 같은 KRDS 스타일을 씁니다.
-
-Initializer Team이 유지보수하는 커뮤니티 라이브러리이며, 정부가 배포하는 공식 Angular 패키지는 아닙니다. npm의 [`@krds.ui/angular`](https://www.npmjs.com/package/@krds.ui/angular) 패키지로 설치합니다.
+`npm install @krds.ui/angular`로 설치하고 `angular.json`의 `styles`에 `@krds.ui/angular/style.css`를 추가하세요. standalone 컴포넌트의 `imports`에 `KrdsButton`을 넣으면 `button`에 `krdsButton`을 사용할 수 있습니다.
 
 ## 설치
-
-설치할 npm 패키지는 Initializer Team의 [`@krds.ui/angular`](https://www.npmjs.com/package/@krds.ui/angular)입니다. GitHub 저장소 이름 `Initializer-org/krds-angular`와 구분해서 사용하세요. [원본과의 관계와 패키지 이름](/guide/faq#package-names)을 확인할 수 있습니다.
 
 ::: code-group
 
@@ -66,6 +62,8 @@ export class ApplyForm {}
 
 [민원 신청서 예제](/guide/application#validate-form)에서 이름을 입력한 뒤 확인 버튼을 눌러 값이 반영되는지 검사할 수 있습니다. [폼 그룹](/components/form-group)은 레이블과 도움말을 연결합니다.
 
+필수 동의가 필요하면 [체크박스의 requiredTrue 예제](/components/checkbox#required-consent)를, 제출 중 입력을 막으려면 [로그인 폼](/guide/login#prevent-duplicate-submit)을 참고하세요.
+
 ## 작성 방식
 
 - **기본 요소에 붙이는 디렉티브**: 버튼(`button[krdsButton]`), 링크(`a[krdsLink]`)처럼 기본 요소에 KRDS 클래스만 더하면 되는 것은 디렉티브입니다. `type`, `disabled`, `href` 같은 기본 속성과 동작이 그대로입니다.
@@ -112,6 +110,12 @@ KRDS 고대비 모드는 `<html>`의 `data-krds-mode="high-contrast"`로 켭니�
 ## 서버 렌더링과 브라우저의 첫 화면이 다르면 어떻게 하나요? {#ssr-check}
 
 Angular SSR에서 `window is not defined`가 발생하면 오류 위치가 앱 초기화 코드인지 확인하세요. DOM 크기 측정은 `afterNextRender`에서 실행하고 서버와 브라우저가 처음 그리는 마크업을 맞춥니다. 실제 배포 환경에서 첫 요청과 새로고침을 모두 검사하세요.
+
+## 패키지 정보 {#package-info}
+
+`@krds.ui/angular`는 Initializer Team이 유지보수하는 [KRDS(대한민국 정부 디자인 시스템)](https://www.krds.go.kr/html/site/index.html) 커뮤니티 라이브러리입니다.
+
+GitHub 저장소는 `Initializer-org/krds-angular`입니다. 설치할 npm 패키지는 [`@krds.ui/angular`](https://www.npmjs.com/package/@krds.ui/angular)입니다. [패키지 이름 구분하기](/guide/faq#package-names)
 
 ## 실습 예제
 
